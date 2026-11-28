@@ -2778,11 +2778,13 @@ function ajustarRel(recs){const v=[];for(const r of recs){const pf=parseDT0(r.pf
   if(m==null)return;for(const r of recs){if(r.g!=="Religação")continue;const ve=vencimento(r);if(ve!=null)r.fora=ve<m;const m24=marca24(r);r.f24=m24!=null&&m24<m&&!r.fora;}}
 function registros(raw,tipo){
   const ix=indices(raw.h,tipo==="ex"?CAMPOS_EX:CAMPOS_AC);const g=(r,k)=>ix[k]>=0?r[ix[k]]:"";const out=[];const dias=new Set();
+  // fornecimento e PDE (quando o arquivo do sistema tiver): usados pelo Databricks para achar outra OS aberta do mesmo fornecimento
+  {const u=raw.h.map(c=>U(clean(c)));ix.fnc=u.findIndex(c=>/FORNECIMENTO/.test(c)&&!/FORNECEDOR/.test(c));ix.pde=u.findIndex(c=>c==="PDE"||/^PDE\b/.test(c)||c==="NUMERO PDE");}
   const est={linhas:raw.rows.length,continua:0,semTss:0,outroServ:0,ligOutroContrato:0,outroAtc:0,alegacao:0,conta:0};
   for(let ri=0;ri<raw.rows.length;ri++){const r=raw.rows[ri];
     const o={os:keyOS(g(r,"os")),p:poloDe(g(r,"atc")),tss:clean(g(r,"tss")),fam:clean(g(r,"fam")),end:clean([clean(g(r,"end")),clean(g(r,"num"))].filter(Boolean).join(", ")),bai:clean(g(r,"bai")),mun:clean(g(r,"mun"))};
     // só a ligação de água exige o Consórcio Global (acatados, executados e carteira); o resto vale para todos os contratos
-    o.g=grupoDe(o.tss,o.fam,g(r,"forn"));o.forn=clean(g(r,"forn"));
+    o.g=grupoDe(o.tss,o.fam,g(r,"forn"));o.forn=clean(g(r,"forn"));{const fc=keyOS(g(r,"fnc")),pd=keyOS(g(r,"pde"));if(fc)o.fnc=fc;if(pd)o.pde=pd;}
     if(tipo==="ex"){o.ins=txtData(g(r,"comp"));o.dt=dataIso(g(r,"ini"));o.ini=txtData(g(r,"ini"));o.fim=txtData(g(r,"fim"));o.cod=clean(g(r,"cod")).split(".")[0];o.res=clean(g(r,"res"));o.eq=clean(g(r,"eq"));
       o.conta=executadoDeFato(o.cod,o.res);if(!o.tss)est.semTss++;}
     else{o.dt=dataIso(g(r,"ins"));o.ins=txtData(g(r,"ins"));o.pf=txtData(g(r,"pf"));o.tr=clean(g(r,"tr"));o.fora=o.tr.startsWith("-");o.st=clean(g(r,"st"));if(!o.tss)continue;
