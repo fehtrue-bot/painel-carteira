@@ -2251,6 +2251,13 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 .jus-n{cursor:pointer;font-weight:800;font-size:16px;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums}.jus-n:hover{background:#E8F1F8}.jus-n.f{color:#C2362B}.jus-n.n{color:#23824F}
 .jus-bar{display:flex;height:14px;border-radius:5px;overflow:hidden;background:#EEF2F5;min-width:20px}.jus-bar i{display:block;height:100%}
 @media (max-width:700px){.jus-t th:nth-child(5),.jus-t td:nth-child(5){display:none}}
+.jus-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:1000px){.jus-g{grid-template-columns:1fr}}
+.jus-ph{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.jus-ph h3{margin:0;font-size:18px;color:#0B2545}.jus-ph small{color:#7A8794;font-weight:600}
+.jus-ch2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;height:190px;align-items:end;padding:18px 4px 0;border-bottom:1px solid #D3DCE4}
+.jus-cc{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}.jus-bb{display:flex;align-items:flex-end;gap:4px;height:130px;width:100%;justify-content:center}
+.jus-bb span{position:relative;width:24px;min-height:0;border-radius:3px 3px 0 0;cursor:pointer}.jus-bb span em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11.5px;font-weight:800;color:#33424E}
+.jus-cc small{font-size:10.5px;font-weight:700;color:#5E6E7B;text-align:center;line-height:1.15;margin-top:6px;min-height:26px;text-transform:uppercase}
+.jus-lg{display:flex;justify-content:center;gap:14px;font-size:12px;color:#5E6E7B;margin:8px 0 10px}.jus-lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -2497,9 +2504,8 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
   <section id="v-hid" class="view" hidden><div id="hidBox"></div></section>
   <section id="v-jus" class="view" hidden>
     <div class="jus-top"><div><h2>Justificativa · no prazo × fora do prazo</h2><p id="jusSub"></p></div>
-      <div class="jus-act"><div class="seg2" id="jusPolo"></div><button type="button" class="jus-xl" id="jusXl">⬇ Baixar Excel</button></div></div>
-    <div class="jus-card"><div class="jus-lh"><span>Serviços que entram</span><button type="button" class="jus-lk" id="jusPad">voltar ao padrão</button></div><div class="jus-chips" id="jusChips"></div></div>
-    <div class="jus-card" id="jusTab"></div>
+      <div class="jus-act"><button type="button" class="jus-xl" id="jusXl">⬇ Baixar Excel</button></div></div>
+    <div class="jus-g" id="jusTab"></div>
   </section>
   <section id="v-bos" class="view" hidden><div class="bo-top"><h2>Pesquisar OS</h2><p>Digite um ou mais números de OS (separados por espaço, vírgula ou um por linha). Mostra se está na carteira agora, em quais carteiras já esteve e se já foi baixada.</p>
     <div class="bo-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><textarea id="bosQ" rows="1" placeholder="Número da OS — ex.: 2643510585"></textarea></div></div><div id="bosRes"></div></section>
@@ -2800,7 +2806,7 @@ function registros(raw,tipo){
   {const u=raw.h.map(c=>U(clean(c)));ix.fnc=u.findIndex(c=>/FORNECIMENTO/.test(c)&&!/FORNECEDOR/.test(c));ix.pde=u.findIndex(c=>c==="PDE"||/^PDE\b/.test(c)||c==="NUMERO PDE");ix.cpl=u.findIndex(c=>/^COMPLEMENTO/.test(c));}
   const est={linhas:raw.rows.length,continua:0,semTss:0,outroServ:0,ligOutroContrato:0,outroAtc:0,alegacao:0,conta:0};
   for(let ri=0;ri<raw.rows.length;ri++){const r=raw.rows[ri];
-    const o={os:keyOS(g(r,"os")),p:poloDe(g(r,"atc")),tss:clean(g(r,"tss")),fam:clean(g(r,"fam")),end:clean([clean(g(r,"end")),clean(g(r,"num"))].filter(Boolean).join(", ")),bai:clean(g(r,"bai")),mun:clean(g(r,"mun"))};
+    const o={os:keyOS(g(r,"os")),atc:keyOS(g(r,"atc")),p:poloDe(g(r,"atc")),tss:clean(g(r,"tss")),fam:clean(g(r,"fam")),end:clean([clean(g(r,"end")),clean(g(r,"num"))].filter(Boolean).join(", ")),bai:clean(g(r,"bai")),mun:clean(g(r,"mun"))};
     // só a ligação de água exige o Consórcio Global (acatados, executados e carteira); o resto vale para todos os contratos
     o.g=grupoDe(o.tss,o.fam,g(r,"forn"));o.forn=clean(g(r,"forn"));{const fc=keyOS(g(r,"fnc")),pd=keyOS(g(r,"pde"));if(fc)o.fnc=fc;if(pd)o.pde=pd;const cp=clean(g(r,"cpl"));if(cp)o.cpl=cp;o.rua=clean(g(r,"end"));o.num=clean(g(r,"num"));}
     if(tipo==="ex"){o.ins=txtData(g(r,"comp"));o.dt=dataIso(g(r,"ini"));o.ini=txtData(g(r,"ini"));o.fim=txtData(g(r,"fim"));o.cod=clean(g(r,"cod")).split(".")[0];o.res=clean(g(r,"res"));o.eq=clean(g(r,"eq"));
@@ -3402,7 +3408,7 @@ function cardsServ(ds,polo){const u=ultF();const PP=polo?{p:polo}:{};const fpo=r
   if(cards.length)return pri.join("")+(out.length?`<button type="button" class="svc-sep svc-tg${outAberto?" ab":""}" data-outros="1"><span>Outros serviços</span><small>${nf(out.length)} ${out.length===1?"família":"famílias"}</small><em>${outAberto?"esconder":"ver todos"}<i>›</i></em></button>`+(outAberto?out.join(""):""):"");
   return cards.length?cards.join(""):`<div class="empty" style="grid-column:1/-1">Nenhum serviço com carteira, entradas ou execuções${fornSel?" para "+esc(fornSel):""}.</div>`;}
 function abrirLista(o){const u=ultF();const modo=o.modo||"carteira";const agora=Date.now();
-  let L=(modo==="carteira"?u.ca:modo==="entradas"?u.ac:u.ex).filter(r=>(o.p?r.p===o.p:fp(r))&&(!o.g||r.g===o.g)&&(!o.gs||o.gs.includes(r.g))&&(!o.tss||r.tss===o.tss)&&(!o.fam||famDe(r)===o.fam));
+  let L=(modo==="carteira"?u.ca:modo==="entradas"?u.ac:u.ex).filter(r=>(o.p?r.p===o.p:fp(r))&&(!o.g||r.g===o.g)&&(!o.gs||o.gs.includes(r.g))&&(!o.tss||r.tss===o.tss)&&(!o.fam||famDe(r)===o.fam)&&(!o.oss||o.oss.includes(r.os)));
   const h24=r=>{const m=marca24(r);return m==null?null:(m-agora)/3600000;};
   if(modo==="carteira"){if(o.prazo==="fora")L=L.filter(r=>r.fora);else if(o.prazo==="no")L=L.filter(r=>!r.fora);else if(o.prazo==="p24")L=L.filter(r=>r.g==="Religação"&&!r.fora&&(h24(r)??1)<0);else if(o.prazo==="d24")L=L.filter(r=>r.g==="Religação"&&!r.fora&&(h24(r)??-1)>=0);if(o.fx)L=L.filter(r=>faixaDe(r)===o.fx);}
   else{L=L.filter(r=>noDiaG(r,o.g));if(modo==="execucoes"){if(o.nc==="sim")L=L.filter(r=>!exGeral(r));else if(o.g)L=L.filter(r=>exGeral(r));}}
@@ -3772,50 +3778,39 @@ function exportarHid(){const L0=window.__hidL||[];const u=S.ult;const Lv=novoLiv
   A.filter=`A3:N${Math.max(4,ri)}`;
   baixarBlob(gerarXlsx(Lv,[A]),`HIDRÔMETRO ${dmy(u.dc||hojeLocal()).replace(/\//g,"-")}.xlsx`);}
 
-/* ================= Justificativa: no prazo × fora do prazo por serviço, com Excel ================= */
-let jusPolo="",jusSel=null;
-const jusChave=it=>it.fam?"f:"+it.fam:"g:"+it.g;
-function jusItens(){const u=ultF();const it=GRUPOS.map(g=>({g,nome:g}));const fams=new Map();
-  for(const r of u.ca){if(r.g!==OUT)continue;const fm=famDe(r);const o=fams.get(fm)||{n:0,nm:clean(r.fam)||fm};o.n++;fams.set(fm,o);}
-  [...fams].sort((a,b)=>b[1].n-a[1].n).forEach(([fm,o])=>it.push({g:OUT,fam:fm,nome:o.nm.charAt(0)+o.nm.slice(1).toLowerCase()}));return it;}
-function jusPadrao(its){return new Set(its.filter(i=>!i.fam||/ESGOTO/.test(i.fam)).map(jusChave));}
-function jusDoItem(it){const pz=r=>!jusPolo||r.p===jusPolo;return ultF().ca.filter(r=>pz(r)&&fp0(r)&&(it.fam?(r.g===OUT&&famDe(r)===it.fam):r.g===it.g));}
-function fp0(r){return !jusPolo?fp(r):true;}
-function renderJus(){const its=jusItens();if(!jusSel){let sv=null;try{sv=JSON.parse(lsg("carteira-jus")||"null");}catch(e){}jusSel=sv?new Set(sv):jusPadrao(its);}
-  const u=S.ult||{};$("jusSub").textContent=`carteira de ${u.dc?dmy(u.dc):"–"}${fornSel?" · "+fornSel:""} · escolha os serviços e baixe o Excel no modelo de justificativa (fora do prazo e no prazo)`;
-  $("jusPolo").innerHTML=[["","Interlagos e Grajaú"],["Interlagos","Interlagos"],["Grajaú","Grajaú"]].map(([v,l])=>`<button type="button" data-jp="${v}" aria-pressed="${jusPolo===v}">${l}</button>`).join("");
-  $("jusChips").innerHTML=its.map(it=>{const k=jusChave(it);const n=jusDoItem(it).length;return `<button type="button" class="jus-ch${jusSel.has(k)?" on":""}" data-jk="${esc(k)}">${jusSel.has(k)?"✓ ":""}${esc(it.nome)} <b>${nf(n)}</b></button>`;}).join("");
-  const sel=its.filter(it=>jusSel.has(jusChave(it)));const rows=sel.map(it=>{const L=jusDoItem(it);const f=L.filter(r=>r.fora).length;return {it,f,n:L.length-f,t:L.length};});
-  const T=rows.reduce((a,x)=>({f:a.f+x.f,n:a.n+x.n,t:a.t+x.t}),{f:0,n:0,t:0});const mx=Math.max(1,...rows.map(x=>x.t));const P=jusPolo?{p:jusPolo}:{};
-  const gg=it=>it.fam?{g:OUT,fam:it.fam,nome:it.nome}:{g:it.g};
-  $("jusTab").innerHTML=rows.length?`<table class="jus-t"><thead><tr><th>Serviço</th><th class="r">Fora do prazo</th><th class="r">No prazo</th><th class="r">Total</th><th>No prazo × fora</th><th class="r">% no prazo</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.it.nome)}</b></td><td class="r"><span class="jus-n f"${go({...P,modo:"carteira",...gg(x.it),prazo:"fora"})}>${nf(x.f)}</span></td><td class="r"><span class="jus-n n"${go({...P,modo:"carteira",...gg(x.it),prazo:"no"})}>${nf(x.n)}</span></td><td class="r"><span class="jus-n"${go({...P,modo:"carteira",...gg(x.it)})}>${nf(x.t)}</span></td><td><div class="jus-bar" style="width:${Math.max(4,x.t/mx*100)}%"><i style="width:${x.t?x.n/x.t*100:0}%;background:#2FA36B"></i><i style="width:${x.t?x.f/x.t*100:0}%;background:#D9534A"></i></div></td><td class="r">${x.t?Math.round(x.n/x.t*100)+"%":"–"}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td class="r">${nf(T.f)}</td><td class="r">${nf(T.n)}</td><td class="r">${nf(T.t)}</td><td></td><td class="r">${T.t?Math.round(T.n/T.t*100)+"%":"–"}</td></tr></tfoot></table>`:'<div class="empty">Escolha pelo menos um serviço.</div>';}
-$("jusPolo").addEventListener("click",e=>{const b=e.target.closest("[data-jp]");if(b){jusPolo=b.dataset.jp;renderJus();}});
-$("jusChips").addEventListener("click",e=>{const b=e.target.closest("[data-jk]");if(!b)return;const k=b.dataset.jk;jusSel.has(k)?jusSel.delete(k):jusSel.add(k);lss("carteira-jus",JSON.stringify([...jusSel]));renderJus();});
-$("jusPad").onclick=()=>{jusSel=jusPadrao(jusItens());lss("carteira-jus",JSON.stringify([...jusSel]));renderJus();};
-$("jusXl").onclick=()=>{const its=jusItens().filter(it=>jusSel&&jusSel.has(jusChave(it)));if(!its.length)return;const u=S.ult||{};const Lv=novoLivro();const agora=Date.now();
-  const sH=Lv.st({f:{b:1,sz:10,c:"FFFFFF"},fill:"0B2540",v:"center",bd:"D9E1EA",wrap:1}),sJ=Lv.st({f:{b:1,sz:10,c:"000000"},fill:"FFE699",v:"center",bd:"D9E1EA"}),sT=Lv.st({f:{b:1,sz:13,c:"0B2540"}}),sS=Lv.st({f:{sz:10,c:"5E6E7B"}}),
-    sB=Lv.st({bd:"D9E1EA",v:"center"}),sN=Lv.st({bd:"D9E1EA",h:"center",v:"center"}),sF=Lv.st({f:{b:1,c:"C0392B"},bd:"D9E1EA",h:"center"}),sOk=Lv.st({f:{b:1,c:"1E7B45"},bd:"D9E1EA",h:"center"}),sTot=Lv.st({f:{b:1},bt:"0B2540",h:"center"}),sTotL=Lv.st({f:{b:1},bt:"0B2540"}),sP=Lv.st({bd:"D9E1EA",h:"center",nf:"0%"}),sJc=Lv.st({fill:"FFF8DC",bd:"D9E1EA",v:"center"});
-  const put=(sh,r,c,v,st)=>{if(v!==""&&v!=null)sh.cells.set(r+","+c,{v,s:st});};
-  const tit=`Carteira de ${u.dc?dmy(u.dc):"–"} · ${jusPolo||"Interlagos e Grajaú"}${fornSel?" · "+fornSel:""} · gerado em ${new Date().toLocaleString("pt-BR")}`;
-  // resumo
-  const R=folha("Resumo",{widths:[34,16,16,12,14],freeze:"A4",tab:"0B2540"});put(R,0,0,"No prazo × fora do prazo por serviço",sT);put(R,1,0,tit,sS);
-  ["Serviço","Fora do prazo","No prazo","Total","% no prazo"].forEach((h,i)=>put(R,2,i,h,sH));let ri=3,TF=0,TN=0;
-  for(const it of its){const L=jusDoItem(it);const f=L.filter(r=>r.fora).length,n=L.length-f;TF+=f;TN+=n;put(R,ri,0,it.nome,sB);R.cells.set(ri+",1",{v:f,s:sF});R.cells.set(ri+",2",{v:n,s:sOk});R.cells.set(ri+",3",{v:f+n,s:sN});if(f+n)put(R,ri,4,n/(f+n),sP);ri++;}
-  put(R,ri,0,"Total",sTotL);R.cells.set(ri+",1",{v:TF,s:sTot});R.cells.set(ri+",2",{v:TN,s:sTot});R.cells.set(ri+",3",{v:TF+TN,s:sTot});
-  // listas no formato do modelo: um bloco por TSS (cabeçalho azul-escuro) e a justificativa ao lado, mesclada nas linhas do bloco
+/* ================= Justificativa: no prazo × fora do prazo por serviço e por polo, com Excel ================= */
+// os 6 serviços da planilha de justificativa (pela família do sistema) e os polos pelo ATC
+const JUS_SERV=[["Cavalete",f=>/CAVALETE/.test(f)],["Conserto de esgoto",f=>/CONSERT/.test(f)&&/ESGOTO/.test(f)],["Desobstrução",f=>/DESOBSTRU/.test(f)],["Ligação de água",f=>/LIGACAO DE AGUA/.test(f)],["Ligação de esgoto",f=>/LIGACAO DE ESGOTO/.test(f)],["Vazamento de água",f=>/VAZAMENTO DE AGUA/.test(f)]];
+const JUS_POLO=[["Interlagos","ATC 923",["923"]],["Embu","ATC 299 e 929",["299","929"]]];
+function jusAtc(r){return keyOS(r.atc||"")||(r.p==="Interlagos"?"923":r.p==="Grajaú"?"929":"");}
+function jusDe(nomeServ,atcs){const m=JUS_SERV.find(x=>x[0]===nomeServ)[1];return ultF().ca.filter(r=>atcs.includes(jusAtc(r))&&m(U(clean(r.fam||""))+"|"+U(clean(r.tss||""))));}
+function renderJus(){const u=S.ult||{};$("jusSub").textContent=`carteira de ${u.dc?dmy(u.dc):"–"}${fornSel?" · "+fornSel:""} · Cavalete, Conserto de esgoto, Desobstrução, Ligação de água, Ligação de esgoto e Vazamento de água · clique nos números para ver as OS`;
+  $("jusTab").innerHTML=JUS_POLO.map(([pn,pl,atcs])=>{const rows=JUS_SERV.map(([nm])=>{const L=jusDe(nm,atcs);const f=L.filter(r=>r.fora).length;return {nm,f,n:L.length-f,t:L.length,os:L.map(r=>r.os)};});
+    const T=rows.reduce((a,x)=>({f:a.f+x.f,n:a.n+x.n,t:a.t+x.t}),{f:0,n:0,t:0});const mx=Math.max(1,...rows.map(x=>Math.max(x.f,x.n)));
+    const ch=`<div class="jus-ch2">${rows.map(x=>`<div class="jus-cc"><div class="jus-bb"><span style="height:${x.f/mx*100}%;background:#C0392B"${x.f?go({modo:"carteira",oss:x.os,prazo:"fora",nome:pn+" · "+x.nm}):""}><em>${x.f||""}</em></span><span style="height:${x.n/mx*100}%;background:#8DC63F"${x.n?go({modo:"carteira",oss:x.os,prazo:"no",nome:pn+" · "+x.nm}):""}><em>${x.n||""}</em></span></div><small>${esc(x.nm)}</small></div>`).join("")}</div><div class="jus-lg"><span><i style="background:#C0392B"></i>Fora do prazo</span><span><i style="background:#8DC63F"></i>No prazo</span></div>`;
+    return `<div class="jus-card"><div class="jus-ph"><h3>${pn}</h3><small>${pl}</small></div>${ch}<table class="jus-t"><thead><tr><th>Serviço</th><th class="r">Fora do prazo</th><th class="r">No prazo</th><th class="r">Total</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.nm)}</b></td><td class="r"><span class="jus-n f"${go({modo:"carteira",oss:x.os,prazo:"fora",nome:pn+" · "+x.nm})}>${nf(x.f)}</span></td><td class="r"><span class="jus-n n"${go({modo:"carteira",oss:x.os,prazo:"no",nome:pn+" · "+x.nm})}>${nf(x.n)}</span></td><td class="r"><span class="jus-n"${go({modo:"carteira",oss:x.os,nome:pn+" · "+x.nm})}>${nf(x.t)}</span></td></tr>`).join("")}</tbody><tfoot><tr><td>Total geral</td><td class="r">${nf(T.f)}</td><td class="r">${nf(T.n)}</td><td class="r">${nf(T.t)}</td></tr></tfoot></table></div>`;}).join("");}
+$("jusXl").onclick=()=>{const u=S.ult||{};const Lv=novoLivro();
+  const sT=Lv.st({f:{b:1,sz:13,c:"0B2540"}}),sS=Lv.st({f:{sz:10,c:"5E6E7B"}}),sH=Lv.st({f:{b:1,sz:11,c:"FFFFFF"},fill:"000050",h:"center",v:"center",bd:"000000"}),sB=Lv.st({bd:"000000",v:"center"}),sN=Lv.st({bd:"000000",h:"center",v:"center"}),sTot=Lv.st({f:{b:1},bd:"000000",h:"center"}),sTotL=Lv.st({f:{b:1},bd:"000000"});
   const mH=Lv.st({f:{sz:11,c:"FFFFFF"},fill:"000050",h:"center",v:"center",bd:"000000"}),mC=Lv.st({f:{sz:11},bd:"000000",h:"left",v:"center"}),mJ=Lv.st({f:{sz:11},bd:"000000",h:"center",v:"center",wrap:1});
+  const tit=`Carteira de ${u.dc?dmy(u.dc):"–"}${fornSel?" · "+fornSel:""} · gerado em ${new Date().toLocaleString("pt-BR")}`;
+  // resumo: um quadro por polo, como na planilha (Fora do prazo | No prazo)
+  const R=folha("Resumo",{widths:[26,16,16,12,4,26,16,16,12],tab:"000050"});R.cells.set("0,0",{v:"Fora do prazo × no prazo",s:sT});R.cells.set("1,0",{v:tit,s:sS});
+  JUS_POLO.forEach(([pn,pl,atcs],pi)=>{const c0=pi*5;R.cells.set("3,"+c0,{v:`${pn} (${pl})`,s:sT});["Serviço","Fora do prazo","No prazo","Total"].forEach((h,k)=>R.cells.set("4,"+(c0+k),{v:h,s:sH}));let r=5,TF=0,TN=0;
+    for(const [nm] of JUS_SERV){const L=jusDe(nm,atcs);const f=L.filter(x=>x.fora).length,n=L.length-f;TF+=f;TN+=n;R.cells.set(r+","+c0,{v:nm,s:sB});R.cells.set(r+","+(c0+1),{v:f,s:sN});R.cells.set(r+","+(c0+2),{v:n,s:sN});R.cells.set(r+","+(c0+3),{v:f+n,s:sN});r++;}
+    R.cells.set(r+","+c0,{v:"Total geral",s:sTotL});R.cells.set(r+","+(c0+1),{v:TF,s:sTot});R.cells.set(r+","+(c0+2),{v:TN,s:sTot});R.cells.set(r+","+(c0+3),{v:TF+TN,s:sTot});});
+  // listas no formato do modelo: um bloco por TSS (cabeçalho azul-escuro) e a justificativa mesclada ao lado
   const partes=x=>{if(x.rua!=null)return [x.rua||"",x.num||""];const e=String(x.end||"");const k=e.lastIndexOf(", ");return k>0?[e.slice(0,k),e.slice(k+2)]:[e,""];};
-  const lista=(nome,fora,tab)=>{const A=folha(nome,{widths:[20,22,20,31,22,31,28,13,13,13,13,13],tab});let r=0;
-    const L=[];for(const it of its)for(const x of jusDoItem(it))if(!!x.fora===fora)L.push(x);
+  const lista=(nome,atcs,fora,tab)=>{const A=folha(nome,{widths:[20,22,20,31,22,31,28,13,13,13,13,13],tab});let r=0;
+    const L=[];for(const [nm] of JUS_SERV)for(const x of jusDe(nm,atcs))if(!!x.fora===fora)L.push(x);
     const porT=new Map();for(const x of L){const k=x.tss||"(sem TSS)";if(!porT.has(k))porT.set(k,[]);porT.get(k).push(x);}
     const blocos=[...porT].sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));
     for(const [,xs] of blocos){xs.sort((a,b)=>(vencimento(a)??0)-(vencimento(b)??0));
       ["Número OS","Endereço","Número","Complemento","Bairro","Prazo de Execução - Fim","TSS"].forEach((h,c)=>A.cells.set(r+","+c,{v:h,s:mH}));const r0=r+1;r++;
       for(const x of xs){const [ru,nu]=partes(x);[String(x.os||""),ru,nu,x.cpl||"",x.bai||"",x.pf||"",x.tss||""].forEach((v,c)=>A.cells.set(r+","+c,{v,s:mC}));for(let c=7;c<12;c++)A.cells.set(r+","+c,{v:"",s:mJ});r++;}
       A.merges.push(`H${r0+1}:L${r}`);r++;}
-    if(!blocos.length)A.cells.set("0,0",{v:fora?"Nenhuma OS fora do prazo nesses serviços.":"Nenhuma OS no prazo nesses serviços.",s:sS});
-    return A;};
-  baixarBlob(gerarXlsx(Lv,[lista("Fora do prazo",true,"C0392B"),lista("No prazo",false,"1E7B45"),R]),`JUSTIFICATIVA CARTEIRA ${(u.dc?dmy(u.dc):dmy(hojeLocal())).replace(/\//g,"-")}${jusPolo?" "+jusPolo.toUpperCase():""}.xlsx`);};
+    if(!blocos.length)A.cells.set("0,0",{v:fora?"Nenhuma OS fora do prazo.":"Nenhuma OS no prazo.",s:sS});return A;};
+  const SH=[];for(const [pn,,atcs] of JUS_POLO){SH.push(lista(`${pn} - Fora do prazo`,atcs,true,"C0392B"),lista(`${pn} - No prazo`,atcs,false,"8DC63F"));}
+  baixarBlob(gerarXlsx(Lv,[...SH,R]),`JUSTIFICATIVA CARTEIRA ${(u.dc?dmy(u.dc):dmy(hojeLocal())).replace(/\//g,"-")}.xlsx`);};
 
 // histórico acumulado do hidrômetro: um retrato por carteira e por dia de entradas/baixas
 function hidSnap(st){try{if(!st||!st.ult)return;const u=st.ult;const H=st.hidH=st.hidH||{cart:{},dia:{}};const eh=r=>U(clean(r.fam))==="HIDROMETRO";
