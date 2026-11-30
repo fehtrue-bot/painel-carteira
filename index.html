@@ -3206,8 +3206,9 @@ function renderRes(){
   try{h+=`<div class="rsec"><div class="rsech">Fora do prazo × no prazo<small>Cavalete, Conserto de esgoto, Desobstrução, Ligação de água, Ligação de esgoto e Vazamento de água</small></div><div class="jus-g">${JUS_POLO.map(([pn,pl,atcs])=>`<div class="jus-card"><div class="jus-ph" style="justify-content:center"><h3>${pn}</h3><small>${pl}</small></div>${jusGrafPolo(pn,pl,atcs,true).html}</div>`).join("")}</div></div>`;}catch(e){console.warn(e);}
   h+=`</div>`;
   // ---- ligação de água (visual): fechada; abre só quando clicar ----
-  if(!resLig){h+=`<button type="button" class="res-lig-tg" id="resLigTg"><span class="rdot" style="--c:${COR[LIG]}"></span>Ligação de água<small>clique para ver</small><span class="res-ch">▸</span></button>`;}
-  else{h+=`<button type="button" class="res-lig-tg on" id="resLigTg"><span class="rdot" style="--c:${COR[LIG]}"></span>Ligação de água<small>clique para fechar</small><span class="res-ch">▾</span></button>`;const g=LIG;const Pl=POLOS.slice().reverse();
+  // a ligação de água não aparece no Resumo (só no "Print da ligação")
+  if(!resLig){}
+  else{const g=LIG;const Pl=POLOS.slice().reverse();
    const El=(d,p)=>u.ac.filter(r=>r.g===g&&r.dt===d&&(!p||r.p===p)).length,Xl=(d,p)=>u.ex.filter(r=>r.g===g&&r.dt===d&&exGeral(r)&&(!p||r.p===p)).length;
    const cl=p=>{const c=u.ca.filter(r=>r.g===g&&(!p||r.p===p));return {cart:c.length,fora:c.filter(r=>r.fora).length};};
    const te=ds.reduce((a,d)=>a+El(d),0),tx=ds.reduce((a,d)=>a+Xl(d),0),ct=cl();
@@ -3224,10 +3225,10 @@ function renderRes(){
   h+=`<div class="rfoot"><span>Entradas = acatados pela data de inserção · Execuções = todas as baixas do arquivo de executados; na Ligação de água só o serviço executado (fim do dia, imóvel fechado, outro serviço, duplicidade etc. não contam)</span><span>Gerado em ${new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})} · sistema desenvolvido por Fernanda</span></div>`;
   $("resCard").innerHTML=ds.length||u.dc?h:`<div class="empty">Suba os arquivos do dia para montar o resumo.</div>`;}
 const modoPrint=q=>{document.body.classList.remove("print-cart","print-lig");if(q)document.body.classList.add(q);document.body.classList.add("printmode");window.scrollTo({top:0});};
-$("btnPrint").onclick=()=>modoPrint("");$("btnPrintCart").onclick=()=>modoPrint("print-cart");$("btnPrintLig").onclick=()=>{if(!resLig){resLig=true;renderRes();}modoPrint("print-lig");};
+$("btnPrint").onclick=()=>modoPrint("");$("btnPrintCart").onclick=()=>modoPrint("print-cart");$("btnPrintLig").onclick=()=>{resLig=true;renderRes();modoPrint("print-lig");};
 $("resCard").addEventListener("click",e=>{if(e.target.closest("#resLigTg")){resLig=!resLig;renderRes();}});
 (()=>{const b=document.createElement("button");b.type="button";b.className="sairprint";b.textContent="Sair do modo print (Esc)";b.onclick=()=>document.body.classList.remove("printmode");document.body.appendChild(b);})();
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("printmode");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.body.classList.remove("printmode");if(resLig){resLig=false;renderRes();}}});
 
 
 /* ================= religação (prazo de 24 horas, acompanhado por horário) ================= */
