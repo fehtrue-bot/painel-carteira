@@ -2718,6 +2718,8 @@ function minutosResid(s){const t=String(s||"").trim();const neg=t.startsWith("-"
 const POLOS=["Grajaú","Interlagos"];
 const ATC_POLO={"923":"Interlagos","929":"Grajaú","299":"Grajaú"};
 const GRUPOS=["Vazamento de água","Religação","Ligação de água","Ligação de esgoto","Desobstrução"];
+const JUS_SERV=[["Cavalete",f=>/CAVALETE/.test(f)],["Conserto de esgoto",f=>/CONSERT/.test(f)&&/ESGOTO/.test(f)],["Desobstrução",f=>/DESOBSTRU/.test(f)],["Ligação de água",f=>/LIGACAO DE AGUA/.test(f)],["Ligação de esgoto",f=>/LIGACAO DE ESGOTO/.test(f)],["Vazamento de água",f=>/VAZAMENTO DE AGUA/.test(f)]];
+const JUS_POLO=[["Interlagos","ATC 923",["923"]],["Embu","ATC 299 e 929",["299","929"]]];
 // tudo que não é dos 5 grupos entra no total geral como "Outros serviços"
 const OUT="Outros serviços",GRUPOS_H=GRUPOS.concat([OUT]);
 // execução: nos grupos só o serviço executado de verdade; no total geral e em outros serviços, todas as baixas
@@ -3197,6 +3199,8 @@ function renderRes(){
     <div class="rg"><div class="rgt">Evolução da carteira · últimos dias<span class="leg2"><span style="--c:#2FA36B">No prazo</span><span style="--c:#D9534A">Fora</span></span></div>${evo.length?barras(evo,{empilhar:1,wmin:420,h:200,rotular:1,bw:26}):'<div class="empty">Sem histórico ainda.</div>'}</div></div>`;
   // serviços em cartões
   h+=`<div class="rsv"><div class="svc4">${cardsServ(ds)}</div></div>`;
+  // fora × no prazo por serviço, Interlagos e Embu (como na planilha de justificativa)
+  try{h+=`<div class="rsec"><div class="rsech">Fora do prazo × no prazo<small>Cavalete, Conserto de esgoto, Desobstrução, Ligação de água, Ligação de esgoto e Vazamento de água</small></div><div class="jus-g">${JUS_POLO.map(([pn,pl,atcs])=>`<div class="jus-card"><div class="jus-ph" style="justify-content:center"><h3>${pn}</h3><small>${pl}</small></div>${jusGrafPolo(pn,pl,atcs).html}</div>`).join("")}</div></div>`;}catch(e){console.warn(e);}
   h+=`</div>`;
   // ---- ligação de água (visual) ----
   {const g=LIG;const Pl=POLOS.slice().reverse();
@@ -3791,14 +3795,15 @@ function exportarHid(){const L0=window.__hidL||[];const u=S.ult;const Lv=novoLiv
 
 /* ================= Justificativa: no prazo × fora do prazo por serviço e por polo, com Excel ================= */
 // os 6 serviços da planilha de justificativa (pela família do sistema) e os polos pelo ATC
-const JUS_SERV=[["Cavalete",f=>/CAVALETE/.test(f)],["Conserto de esgoto",f=>/CONSERT/.test(f)&&/ESGOTO/.test(f)],["Desobstrução",f=>/DESOBSTRU/.test(f)],["Ligação de água",f=>/LIGACAO DE AGUA/.test(f)],["Ligação de esgoto",f=>/LIGACAO DE ESGOTO/.test(f)],["Vazamento de água",f=>/VAZAMENTO DE AGUA/.test(f)]];
-const JUS_POLO=[["Interlagos","ATC 923",["923"]],["Embu","ATC 299 e 929",["299","929"]]];
 function jusAtc(r){return keyOS(r.atc||"")||(r.p==="Interlagos"?"923":r.p==="Grajaú"?"929":"");}
 function jusDe(nomeServ,atcs){const m=JUS_SERV.find(x=>x[0]===nomeServ)[1];return ultF().ca.filter(r=>atcs.includes(jusAtc(r))&&m(U(clean(r.fam||""))+"|"+U(clean(r.tss||""))));}
+// gráficos fora × no prazo (6 serviços) de um polo — usado na aba Justificativa e no Resumo
+function jusGrafPolo(pn,pl,atcs){const rows=JUS_SERV.map(([nm])=>{const L=jusDe(nm,atcs);const f=L.filter(r=>r.fora).length;return {nm,f,n:L.length-f,t:L.length,os:L.map(r=>r.os)};});const mx=Math.max(1,...rows.map(x=>Math.max(x.f,x.n)));
+  return {rows,html:`<div class="jus-ch2">${rows.map(x=>`<div class="jus-cc"><div class="jus-bb"><span style="height:${x.f/mx*100}%;background:#C0392B"${x.f?go({modo:"carteira",oss:x.os,prazo:"fora",nome:pn+" · "+x.nm}):""}><em>${x.f||""}</em></span><span style="height:${x.n/mx*100}%;background:#8DC63F"${x.n?go({modo:"carteira",oss:x.os,prazo:"no",nome:pn+" · "+x.nm}):""}><em>${x.n||""}</em></span></div><small>${esc(x.nm)}</small></div>`).join("")}</div><div class="jus-lg"><span><i style="background:#C0392B"></i>Fora do prazo</span><span><i style="background:#8DC63F"></i>No prazo</span></div>`};}
 function renderJus(){const u=S.ult||{};$("jusSub").textContent=`carteira de ${u.dc?dmy(u.dc):"–"}${fornSel?" · "+fornSel:""} · Cavalete, Conserto de esgoto, Desobstrução, Ligação de água, Ligação de esgoto e Vazamento de água · clique nos números para ver as OS`;
-  $("jusTab").innerHTML=JUS_POLO.map(([pn,pl,atcs])=>{const rows=JUS_SERV.map(([nm])=>{const L=jusDe(nm,atcs);const f=L.filter(r=>r.fora).length;return {nm,f,n:L.length-f,t:L.length,os:L.map(r=>r.os)};});
+  $("jusTab").innerHTML=JUS_POLO.map(([pn,pl,atcs])=>{const GP=jusGrafPolo(pn,pl,atcs);const rows=GP.rows;
     const T=rows.reduce((a,x)=>({f:a.f+x.f,n:a.n+x.n,t:a.t+x.t}),{f:0,n:0,t:0});const mx=Math.max(1,...rows.map(x=>Math.max(x.f,x.n)));
-    const ch=`<div class="jus-ch2">${rows.map(x=>`<div class="jus-cc"><div class="jus-bb"><span style="height:${x.f/mx*100}%;background:#C0392B"${x.f?go({modo:"carteira",oss:x.os,prazo:"fora",nome:pn+" · "+x.nm}):""}><em>${x.f||""}</em></span><span style="height:${x.n/mx*100}%;background:#8DC63F"${x.n?go({modo:"carteira",oss:x.os,prazo:"no",nome:pn+" · "+x.nm}):""}><em>${x.n||""}</em></span></div><small>${esc(x.nm)}</small></div>`).join("")}</div><div class="jus-lg"><span><i style="background:#C0392B"></i>Fora do prazo</span><span><i style="background:#8DC63F"></i>No prazo</span></div>`;
+    const ch=GP.html;
     return `<div class="jus-card"><div class="jus-ph"><h3>${pn}</h3><small>${pl}</small></div>${ch}<table class="jus-t"><thead><tr><th>Serviço</th><th class="r">Fora do prazo</th><th class="r">No prazo</th><th class="r">Total</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.nm)}</b></td><td class="r"><span class="jus-n f"${go({modo:"carteira",oss:x.os,prazo:"fora",nome:pn+" · "+x.nm})}>${nf(x.f)}</span></td><td class="r"><span class="jus-n n"${go({modo:"carteira",oss:x.os,prazo:"no",nome:pn+" · "+x.nm})}>${nf(x.n)}</span></td><td class="r"><span class="jus-n"${go({modo:"carteira",oss:x.os,nome:pn+" · "+x.nm})}>${nf(x.t)}</span></td></tr>`).join("")}</tbody><tfoot><tr><td>Total geral</td><td class="r">${nf(T.f)}</td><td class="r">${nf(T.n)}</td><td class="r">${nf(T.t)}</td></tr></tfoot></table></div>`;}).join("");}
 $("jusXl").onclick=()=>{const u=S.ult||{};const Lv=novoLivro();
   const sT=Lv.st({f:{b:1,sz:13,c:"0B2540"}}),sS=Lv.st({f:{sz:10,c:"5E6E7B"}}),sH=Lv.st({f:{b:1,sz:11,c:"FFFFFF"},fill:"000050",h:"center",v:"center",bd:"000000"}),sB=Lv.st({bd:"000000",v:"center"}),sN=Lv.st({bd:"000000",h:"center",v:"center"}),sTot=Lv.st({f:{b:1},bd:"000000",h:"center"}),sTotL=Lv.st({f:{b:1},bd:"000000"});
@@ -3806,9 +3811,7 @@ $("jusXl").onclick=()=>{const u=S.ult||{};const Lv=novoLivro();
   const tit=`Carteira de ${u.dc?dmy(u.dc):"–"}${fornSel?" · "+fornSel:""} · gerado em ${new Date().toLocaleString("pt-BR")}`;
   // resumo: um quadro por polo, como na planilha (Fora do prazo | No prazo)
   const R=folha("Resumo",{widths:[26,16,16,12,4,26,16,16,12],tab:"000050"});R.cells.set("0,0",{v:"Fora do prazo × no prazo",s:sT});R.cells.set("1,0",{v:tit,s:sS});
-  R.charts=[];
   JUS_POLO.forEach(([pn,pl,atcs],pi)=>{const c0=pi*5;R.cells.set("3,"+c0,{v:`${pn} (${pl})`,s:sT});
-    {const A=colName(c0),F=colName(c0+1),N=colName(c0+2),q="'Resumo'!";R.charts.push({title:pn,cats:`${q}$${A}$6:$${A}$${5+JUS_SERV.length}`,series:[{name:"Fora do prazo",ref:`${q}$${F}$6:$${F}$${5+JUS_SERV.length}`,color:"C00000"},{name:"No prazo",ref:`${q}$${N}$6:$${N}$${5+JUS_SERV.length}`,color:"92D050"}],from:[c0,7+JUS_SERV.length],to:[c0+4,27+JUS_SERV.length]});}["Serviço","Fora do prazo","No prazo","Total"].forEach((h,k)=>R.cells.set("4,"+(c0+k),{v:h,s:sH}));let r=5,TF=0,TN=0;
     for(const [nm] of JUS_SERV){const L=jusDe(nm,atcs);const f=L.filter(x=>x.fora).length,n=L.length-f;TF+=f;TN+=n;R.cells.set(r+","+c0,{v:nm,s:sB});R.cells.set(r+","+(c0+1),{v:f,s:sN});R.cells.set(r+","+(c0+2),{v:n,s:sN});R.cells.set(r+","+(c0+3),{v:f+n,s:sN});r++;}
     R.cells.set(r+","+c0,{v:"Total geral",s:sTotL});R.cells.set(r+","+(c0+1),{v:TF,s:sTot});R.cells.set(r+","+(c0+2),{v:TN,s:sTot});R.cells.set(r+","+(c0+3),{v:TF+TN,s:sTot});});
   // listas no formato do modelo: um bloco por TSS (cabeçalho azul-escuro) e a justificativa mesclada ao lado
@@ -3823,7 +3826,7 @@ $("jusXl").onclick=()=>{const u=S.ult||{};const Lv=novoLivro();
       A.merges.push(`H${r0+1}:L${r}`);r++;}
     if(!blocos.length)A.cells.set("0,0",{v:fora?"Nenhuma OS fora do prazo.":"Nenhuma OS no prazo.",s:sS});return A;};
   const SH=[];for(const [pn,,atcs] of JUS_POLO){SH.push(lista(`${pn} - Fora do prazo`,atcs,true,"C0392B"),lista(`${pn} - No prazo`,atcs,false,"8DC63F"));}
-  baixarBlob(gerarXlsx(Lv,[R,...SH]),`JUSTIFICATIVA CARTEIRA ${(u.dc?dmy(u.dc):dmy(hojeLocal())).replace(/\//g,"-")}.xlsx`);};
+  baixarBlob(gerarXlsx(Lv,[...SH,R]),`JUSTIFICATIVA CARTEIRA ${(u.dc?dmy(u.dc):dmy(hojeLocal())).replace(/\//g,"-")}.xlsx`);};
 
 // histórico acumulado do hidrômetro: um retrato por carteira e por dia de entradas/baixas
 function hidSnap(st){try{if(!st||!st.ult)return;const u=st.ult;const H=st.hidH=st.hidH||{cart:{},dia:{}};const eh=r=>U(clean(r.fam))==="HIDROMETRO";
