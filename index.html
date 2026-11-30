@@ -3487,7 +3487,7 @@ let tb;$("busca").addEventListener("input",()=>{clearTimeout(tb);tb=setTimeout(r
 function irPara(o){abrirLista(o);}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-go]");if(el&&!el.closest("#v-os")&&!el.closest(".seg2")){irPara(JSON.parse(el.dataset.go));return;}
   const d=e.target.closest("#diaDia .r[data-dia],#tbGrupo th[data-dia]");if(d){diaSel=diaSel===d.dataset.dia?"todos":d.dataset.dia;renderTudo();}});
-function aba(n){abaAtual=n;document.body.classList.toggle("aba-rel",n==="rel");document.body.classList.toggle("aba-rt",n==="rt");document.body.classList.toggle("aba-bos",n==="bos");if(n!=="os")lss("carteira-aba",n);document.body.classList.remove("printmode","ru-only");for(const k of ["painel","mon","res","rel","jus","lig","serv","rt","os","hid","bos"]){$("t-"+k).setAttribute("aria-selected",k===n);$("v-"+k).hidden=k!==n;}renderTudo();}
+function aba(n){if(n==="jus"&&(PERFIL||LEITOR))n="painel";abaAtual=n;document.body.classList.toggle("aba-rel",n==="rel");document.body.classList.toggle("aba-rt",n==="rt");document.body.classList.toggle("aba-bos",n==="bos");if(n!=="os")lss("carteira-aba",n);document.body.classList.remove("printmode","ru-only");for(const k of ["painel","mon","res","rel","jus","lig","serv","rt","os","hid","bos"]){$("t-"+k).setAttribute("aria-selected",k===n);$("v-"+k).hidden=k!==n;}renderTudo();}
 $("t-painel").onclick=()=>aba("painel");$("t-jus").onclick=()=>aba("jus");$("t-lig").onclick=()=>aba("lig");$("t-mon").onclick=()=>aba("mon");$("t-rel").onclick=()=>aba("rel");$("t-res").onclick=()=>aba("res");$("t-serv").onclick=()=>aba("serv");$("t-rt").onclick=()=>aba("rt");$("t-os").onclick=()=>aba("os");
 function relogioCab(){const SEM=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"],MES=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"],p=n=>String(n).padStart(2,"0");const t=()=>{const d=new Date();const h=$("nHora");if(!h)return;h.textContent=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;$("nData").textContent=`${SEM[d.getDay()]} · ${p(d.getDate())} ${MES[d.getMonth()]} ${d.getFullYear()}`;};t();setInterval(t,1000);}
 relogioCab();
@@ -3736,6 +3736,8 @@ async function iniciarLeitor(){document.body.classList.add("leitor");if(CONTROLE
   try{await carregarLeitor();}catch(e){S=normalizar(null);setConn("off",e.message,"");$("hRes").textContent=e.message;window.__pronto=true;return;}
   let ab=lsg("carteira-aba");if(ab==="serv")ab="painel";if(ab==="mon"||ab==="os")ab="rel";if(CONTROLE&&ab==="lig")ab="painel";if(ab&&$("t-"+ab)&&!$("t-"+ab).hidden)aba(ab);else renderTudo();window.__pronto=true;
   setInterval(async()=>{if(document.hidden)return;try{if(await carregarLeitor())renderTudo();}catch(e){}},180000);}
+// aba Justificativa: só no login da Fernanda (nunca no link da coordenação, controle ou perfis)
+if(PERFIL||LEITOR){$("t-jus").hidden=true;$("v-jus").hidden=true;}
 if(PERFIL)iniciarPerfil();else if(LEITOR)iniciarLeitor();else
 (async()=>{await pedirSenha();await carregarLocal();let ab=lsg("carteira-aba");if(ab==="serv")ab="painel";if(ab==="mon")ab="rel";if(ab&&$("t-"+ab)&&!$("t-"+ab).hidden)aba(ab);else renderTudo();window.__pronto=true;pubStatus();setTimeout(conferirLink,1500);})();
 window.__st=()=>S;
