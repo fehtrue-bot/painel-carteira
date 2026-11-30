@@ -2259,6 +2259,7 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 .jus-cc small{font-size:10.5px;font-weight:700;color:#5E6E7B;text-align:center;line-height:1.15;margin-top:6px;min-height:26px;text-transform:uppercase}
 .jus-lg{display:flex;justify-content:center;gap:14px;font-size:12px;color:#5E6E7B;margin:8px 0 10px}.jus-lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
 .jus-up{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px}.jus-slot{all:unset;box-sizing:border-box;flex:1;min-width:280px;display:flex;align-items:center;gap:12px;cursor:pointer;background:#fff;border:2px dashed #B9C8D6;border-radius:12px;padding:12px 16px;color:#0B2545}.jus-slot:hover{border-color:#12A5D6;background:#F5FBFE}.jus-slot b{display:block;font-size:14px}.jus-slot small{display:block;font-size:12.5px;color:#6B7A86}.jus-up.ok .jus-slot{border-style:solid;border-color:#2FA36B;background:#F1FAF4}.jus-up.ok .jus-slot small{color:#1E7B45;font-weight:600}
+.res-lig-tg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;margin-top:16px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #DCE4EB;font-weight:800;font-size:15px;color:#0B2545}.res-lig-tg:hover{background:#F2F8FB}.res-lig-tg small{font-weight:600;color:#7A8794;font-size:12.5px}.res-lig-tg .res-ch{margin-left:auto;color:#5E6E7B}.printmode .res-lig-tg{display:none}
 </style>
 </head>
 <body>
@@ -3179,6 +3180,7 @@ function baloesForn(ds,fpp){const u=S.ult;let h="";
    if(L.length&&!(L.length===1&&L[0].n==="Sem fornecedor"))h+=`<div class="bfw"><div class="bft">Por fornecedor <span>${fornSel?`mostrando só <b>${esc(fornSel)}</b> · clique em Total para ver todos`:"clique num fornecedor para ver o painel só dele"}</span></div><div class="bfs">${L.map(x=>bal(x,"",x.n)).join("")}${bal({n:"Total",...tot},"tot","")}</div></div>`;return h;}
 document.addEventListener("click",e=>{const b=e.target.closest(".bfo[data-forn],.bfo2[data-forn]");if(!b)return;const k=b.dataset.forn;fornSel=fornSel===k?"":k;lss("carteira-forn",fornSel||null);renderTudo();});
 /* ================= resumo para print ================= */
+let resLig=false;
 function renderRes(){
   const u=ultF(),ds=u.dias;const pol=poloSel;const fppPolo=r=>pol==="Todos"||r.p===pol;const fpp=fppPolo;
   const E=(d,g,p)=>u.ac.filter(r=>r.dt===d&&relOkG(r,g)&&(!g||r.g===g)&&(p?r.p===p:fpp(r))).length;
@@ -3203,8 +3205,9 @@ function renderRes(){
   // fora × no prazo por serviço, Interlagos e Embu (como na planilha de justificativa)
   try{h+=`<div class="rsec"><div class="rsech">Fora do prazo × no prazo<small>Cavalete, Conserto de esgoto, Desobstrução, Ligação de água, Ligação de esgoto e Vazamento de água</small></div><div class="jus-g">${JUS_POLO.map(([pn,pl,atcs])=>`<div class="jus-card"><div class="jus-ph" style="justify-content:center"><h3>${pn}</h3><small>${pl}</small></div>${jusGrafPolo(pn,pl,atcs,true).html}</div>`).join("")}</div></div>`;}catch(e){console.warn(e);}
   h+=`</div>`;
-  // ---- ligação de água (visual) ----
-  {const g=LIG;const Pl=POLOS.slice().reverse();
+  // ---- ligação de água (visual): fechada; abre só quando clicar ----
+  if(!resLig){h+=`<button type="button" class="res-lig-tg" id="resLigTg"><span class="rdot" style="--c:${COR[LIG]}"></span>Ligação de água<small>clique para ver</small><span class="res-ch">▸</span></button>`;}
+  else{h+=`<button type="button" class="res-lig-tg on" id="resLigTg"><span class="rdot" style="--c:${COR[LIG]}"></span>Ligação de água<small>clique para fechar</small><span class="res-ch">▾</span></button>`;const g=LIG;const Pl=POLOS.slice().reverse();
    const El=(d,p)=>u.ac.filter(r=>r.g===g&&r.dt===d&&(!p||r.p===p)).length,Xl=(d,p)=>u.ex.filter(r=>r.g===g&&r.dt===d&&exGeral(r)&&(!p||r.p===p)).length;
    const cl=p=>{const c=u.ca.filter(r=>r.g===g&&(!p||r.p===p));return {cart:c.length,fora:c.filter(r=>r.fora).length};};
    const te=ds.reduce((a,d)=>a+El(d),0),tx=ds.reduce((a,d)=>a+Xl(d),0),ct=cl();
@@ -3221,7 +3224,8 @@ function renderRes(){
   h+=`<div class="rfoot"><span>Entradas = acatados pela data de inserção · Execuções = todas as baixas do arquivo de executados; na Ligação de água só o serviço executado (fim do dia, imóvel fechado, outro serviço, duplicidade etc. não contam)</span><span>Gerado em ${new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})} · sistema desenvolvido por Fernanda</span></div>`;
   $("resCard").innerHTML=ds.length||u.dc?h:`<div class="empty">Suba os arquivos do dia para montar o resumo.</div>`;}
 const modoPrint=q=>{document.body.classList.remove("print-cart","print-lig");if(q)document.body.classList.add(q);document.body.classList.add("printmode");window.scrollTo({top:0});};
-$("btnPrint").onclick=()=>modoPrint("");$("btnPrintCart").onclick=()=>modoPrint("print-cart");$("btnPrintLig").onclick=()=>modoPrint("print-lig");
+$("btnPrint").onclick=()=>modoPrint("");$("btnPrintCart").onclick=()=>modoPrint("print-cart");$("btnPrintLig").onclick=()=>{if(!resLig){resLig=true;renderRes();}modoPrint("print-lig");};
+$("resCard").addEventListener("click",e=>{if(e.target.closest("#resLigTg")){resLig=!resLig;renderRes();}});
 (()=>{const b=document.createElement("button");b.type="button";b.className="sairprint";b.textContent="Sair do modo print (Esc)";b.onclick=()=>document.body.classList.remove("printmode");document.body.appendChild(b);})();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("printmode");});
 
