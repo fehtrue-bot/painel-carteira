@@ -3816,7 +3816,7 @@ $("jusXl").onclick=()=>{const u=S.ult||{};const Lv=novoLivro();
   const tit=`${JUSCA?"Carteira "+JUSCA.nome+" (carregada às "+JUSCA.hora+")":"Carteira de "+(u.dc?dmy(u.dc):"–")}${fornSel?" · "+fornSel:""} · gerado em ${new Date().toLocaleString("pt-BR")}`;
   // resumo: um quadro por polo, como na planilha (Fora do prazo | No prazo)
   const R=folha("Resumo",{widths:[26,16,16,12,4,26,16,16,12],tab:"000050"});R.cells.set("0,0",{v:"Fora do prazo × no prazo",s:sT});R.cells.set("1,0",{v:tit,s:sS});
-  JUS_POLO.forEach(([pn,pl,atcs],pi)=>{const c0=pi*5;R.cells.set("3,"+c0,{v:`${pn} (${pl})`,s:sT});
+  JUS_POLO.forEach(([pn,pl,atcs],pi)=>{const c0=pi*5;R.cells.set("3,"+c0,{v:`${pn} (${pl})`,s:sT});["Serviço","Fora do prazo","No prazo","Total"].forEach((h,k)=>R.cells.set("4,"+(c0+k),{v:h,s:sH}));let r=5,TF=0,TN=0;
     for(const [nm] of JUS_SERV){const L=jusDe(nm,atcs);const f=L.filter(x=>x.fora).length,n=L.length-f;TF+=f;TN+=n;R.cells.set(r+","+c0,{v:nm,s:sB});R.cells.set(r+","+(c0+1),{v:f,s:sN});R.cells.set(r+","+(c0+2),{v:n,s:sN});R.cells.set(r+","+(c0+3),{v:f+n,s:sN});r++;}
     R.cells.set(r+","+c0,{v:"Total geral",s:sTotL});R.cells.set(r+","+(c0+1),{v:TF,s:sTot});R.cells.set(r+","+(c0+2),{v:TN,s:sTot});R.cells.set(r+","+(c0+3),{v:TF+TN,s:sTot});});
   // listas no formato do modelo: um bloco por TSS (cabeçalho azul-escuro) e a justificativa mesclada ao lado
