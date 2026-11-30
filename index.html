@@ -3512,7 +3512,7 @@ function ldGuardar(k,dias){const C=LD[k];if(!S||!S.ult)return false;S[C.st]=S[C.
   const ks=Object.keys(E).sort();if(ks.length>200){for(const x of ks.slice(0,ks.length-200))delete E[x];}return mud;}
 function entGuardar(dias,diasEx){const a=ldGuardar("en",dias),b=ldGuardar("xe",diasEx===undefined?dias:diasEx);return a||b;}
 const LF={en:{d:"",g:"",t:"",q:"",ab:false},xe:{d:"",g:"",t:"",q:"",ab:false}};const LD_ABERTOS=new Set();
-function renderEnt(){for(const k of ["en","xe"])try{renderLinha(k);}catch(e){console.warn(e);}}
+function renderEnt(){if(!$("enBox"))return;for(const k of ["en","xe"])try{renderLinha(k);}catch(e){console.warn(e);}}
 function renderLinha(k){const C=LD[k],F=LF[k],$k=x=>$(k+x);const box=$k("Box");if(!box)return;const E=S[C.st]||{};const capT=t=>{t=clean(t);return t?t.charAt(0)+t.slice(1).toLowerCase():"";};
   const H=S.hist||{};const hN=d=>{let n=0,tem=false;for(const p of POLOS)if(poloSel==="Todos"||p===poloSel)for(const g of GRUPOS_H){const a=H[hk(d,p,g)];if(a&&a[C.hi]!=null){n+=a[C.hi];tem=true;}}return tem?n:null;};
   const dsDet=Object.keys(E).sort();const dsH=datasHist().filter(d=>!E[d]&&hN(d)!=null);const ds=[...new Set(dsDet.concat(dsH))].sort().reverse();
@@ -3739,6 +3739,8 @@ async function iniciarLeitor(){document.body.classList.add("leitor");if(CONTROLE
   setInterval(async()=>{if(document.hidden)return;try{if(await carregarLeitor())renderTudo();}catch(e){}},180000);}
 // aba Justificativa: só no login da Fernanda (nunca no link da coordenação, controle ou perfis)
 if(PERFIL||LEITOR){$("t-jus").hidden=true;$("v-jus").hidden=true;}
+// linhas de Entradas/Execuções por data no Painel: só no login da Fernanda
+if(PERFIL||LEITOR){const el=document.querySelector(".en-lines");if(el)el.remove();}
 if(PERFIL)iniciarPerfil();else if(LEITOR)iniciarLeitor();else
 (async()=>{await pedirSenha();await carregarLocal();let ab=lsg("carteira-aba");if(ab==="serv")ab="painel";if(ab==="mon")ab="rel";if(ab&&$("t-"+ab)&&!$("t-"+ab).hidden)aba(ab);else renderTudo();window.__pronto=true;pubStatus();setTimeout(conferirLink,1500);})();
 window.__st=()=>S;
