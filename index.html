@@ -2721,7 +2721,7 @@ const POLOS=["Grajaú","Interlagos"];
 const ATC_POLO={"923":"Interlagos","929":"Grajaú","299":"Grajaú"};
 const GRUPOS=["Vazamento de água","Religação","Ligação de água","Ligação de esgoto","Desobstrução"];
 const JUS_SERV=[["Cavalete",f=>/CAVALETE/.test(f)],["Conserto de esgoto",f=>/CONSERT/.test(f)&&/ESGOTO/.test(f)],["Desobstrução",f=>/DESOBSTRU/.test(f)],["Ligação de água",f=>/LIGACAO DE AGUA/.test(f)],["Ligação de esgoto",f=>/LIGACAO DE ESGOTO/.test(f)],["Vazamento de água",f=>/VAZAMENTO DE AGUA/.test(f)]];
-const JUS_POLO=[["Interlagos","ATC 923",["923"]],["Embu","ATC 299 e 929",["299","929"]]];
+const JUS_POLO=[["Interlagos","ATC 923",["923"]],["Grajaú","ATC 299 e 929",["299","929"]]];
 // tudo que não é dos 5 grupos entra no total geral como "Outros serviços"
 const OUT="Outros serviços",GRUPOS_H=GRUPOS.concat([OUT]);
 // execução: nos grupos só o serviço executado de verdade; no total geral e em outros serviços, todas as baixas
@@ -3202,7 +3202,7 @@ function renderRes(){
     <div class="rg"><div class="rgt">Evolução da carteira · últimos dias<span class="leg2"><span style="--c:#2FA36B">No prazo</span><span style="--c:#D9534A">Fora</span></span></div>${evo.length?barras(evo,{empilhar:1,wmin:420,h:200,rotular:1,bw:26}):'<div class="empty">Sem histórico ainda.</div>'}</div></div>`;
   // serviços em cartões
   h+=`<div class="rsv"><div class="svc4">${cardsServ(ds)}</div></div>`;
-  // fora × no prazo por serviço, Interlagos e Embu (como na planilha de justificativa)
+  // fora × no prazo por serviço, Interlagos e Grajaú (como na planilha de justificativa)
   try{h+=`<div class="rsec"><div class="rsech">Fora do prazo × no prazo<small>Cavalete, Conserto de esgoto, Desobstrução, Ligação de água, Ligação de esgoto e Vazamento de água</small></div><div class="jus-g">${JUS_POLO.map(([pn,pl,atcs])=>`<div class="jus-card"><div class="jus-ph" style="justify-content:center"><h3>${pn}</h3><small>${pl}</small></div>${jusGrafPolo(pn,pl,atcs,true).html}</div>`).join("")}</div></div>`;}catch(e){console.warn(e);}
   h+=`</div>`;
   // ---- ligação de água (visual): fechada; abre só quando clicar ----
