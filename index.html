@@ -2506,7 +2506,6 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
   <section id="v-jus" class="view" hidden>
     <div class="jus-top"><div><h2>Justificativa · no prazo × fora do prazo</h2><p id="jusSub"></p></div>
       <div class="jus-act"><button type="button" class="jus-xl" id="jusXl">⬇ Baixar Excel</button></div></div>
-    <div class="jus-up" id="jusUp"><button type="button" class="jus-slot" id="jusAtu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><b>Atualizar só a carteira</b><small>coloque só o arquivo de Carteira (campo 3) — acatados e executados ficam como estão, e o painel todo é atualizado</small></span></button></div>
     <div class="jus-g" id="jusTab"></div>
   </section>
   <section id="v-bos" class="view" hidden><div class="bo-top"><h2>Pesquisar OS</h2><p>Digite um ou mais números de OS (separados por espaço, vírgula ou um por linha). Mostra se está na carteira agora, em quais carteiras já esteve e se já foi baixada.</p>
@@ -3811,7 +3810,6 @@ function renderJus(){const u=S.ult||{};$("jusSub").textContent=`${JUSCA?"carteir
     const T=rows.reduce((a,x)=>({f:a.f+x.f,n:a.n+x.n,t:a.t+x.t}),{f:0,n:0,t:0});const mx=Math.max(1,...rows.map(x=>Math.max(x.f,x.n)));
     const ch=GP.html;
     return `<div class="jus-card"><div class="jus-ph"><h3>${pn}</h3><small>${pl}</small></div>${ch}<table class="jus-t"><thead><tr><th>Serviço</th><th class="r">Fora do prazo</th><th class="r">No prazo</th><th class="r">Total</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.nm)}</b></td><td class="r"><span class="jus-n f"${go({modo:"carteira",oss:x.os,prazo:"fora",nome:pn+" · "+x.nm})}>${nf(x.f)}</span></td><td class="r"><span class="jus-n n"${go({modo:"carteira",oss:x.os,prazo:"no",nome:pn+" · "+x.nm})}>${nf(x.n)}</span></td><td class="r"><span class="jus-n"${go({modo:"carteira",oss:x.os,nome:pn+" · "+x.nm})}>${nf(x.t)}</span></td></tr>`).join("")}</tbody><tfoot><tr><td>Total geral</td><td class="r">${nf(T.f)}</td><td class="r">${nf(T.n)}</td><td class="r">${nf(T.t)}</td></tr></tfoot></table></div>`;}).join("");}
-$("jusAtu").onclick=()=>{$("btnSubir").click();setTimeout(()=>{const c=document.querySelector("#imp");if(c)c.classList.add("so-cart");},50);};
 $("jusXl").onclick=()=>{const u=S.ult||{};const Lv=novoLivro();
   const sT=Lv.st({f:{b:1,sz:13,c:"0B2540"}}),sS=Lv.st({f:{sz:10,c:"5E6E7B"}}),sH=Lv.st({f:{b:1,sz:11,c:"FFFFFF"},fill:"000050",h:"center",v:"center",bd:"000000"}),sB=Lv.st({bd:"000000",v:"center"}),sN=Lv.st({bd:"000000",h:"center",v:"center"}),sTot=Lv.st({f:{b:1},bd:"000000",h:"center"}),sTotL=Lv.st({f:{b:1},bd:"000000"});
   const mH=Lv.st({f:{sz:11,c:"FFFFFF"},fill:"000050",h:"center",v:"center",bd:"000000"}),mC=Lv.st({f:{sz:11},bd:"000000",h:"left",v:"center"}),mJ=Lv.st({f:{sz:11},bd:"000000",h:"center",v:"center",wrap:1});
