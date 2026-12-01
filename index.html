@@ -2261,12 +2261,13 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 .jus-up{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px}.jus-slot{all:unset;box-sizing:border-box;flex:1;min-width:280px;display:flex;align-items:center;gap:12px;cursor:pointer;background:#fff;border:2px dashed #B9C8D6;border-radius:12px;padding:12px 16px;color:#0B2545}.jus-slot:hover{border-color:#12A5D6;background:#F5FBFE}.jus-slot b{display:block;font-size:14px}.jus-slot small{display:block;font-size:12.5px;color:#6B7A86}.jus-up.ok .jus-slot{border-style:solid;border-color:#2FA36B;background:#F1FAF4}.jus-up.ok .jus-slot small{color:#1E7B45;font-weight:600}
 .res-lig-tg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;margin-top:16px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #DCE4EB;font-weight:800;font-size:15px;color:#0B2545}.res-lig-tg:hover{background:#F2F8FB}.res-lig-tg small{font-weight:600;color:#7A8794;font-size:12.5px}.res-lig-tg .res-ch{margin-left:auto;color:#5E6E7B}.printmode .res-lig-tg{display:none}
 .en-abre{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#00639A;padding:6px 12px;border-radius:9px;background:#fff;border:1px solid #DCE4EB}.en-abre:hover{background:#F2F8FB}.en-abre[aria-expanded="true"] .en-ch{transform:rotate(-135deg);margin-top:3px}.en-wrap{display:flex;flex-direction:column;gap:6px}.en-wrap[hidden]{display:none}
-.av{background:#fff;border:1px solid #DCE4EB;border-radius:10px;padding:16px 20px;margin:0 0 14px;max-width:880px}
-.av-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #E6ECF1;padding-bottom:8px;margin-bottom:10px}.av-k0{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7A86}.av-h h3{margin:2px 0 0;font-size:17px;font-weight:700;color:#0B2545}
-.av-x{all:unset;cursor:pointer;color:#9AA7B2;font-size:13px;padding:2px 4px}.av-x:hover{color:#0B2545}
-.av-f{margin:0 0 12px;font-size:14px;line-height:1.55;color:#33424E}.av-f b{color:#0B2545}
-.av-t{width:100%;border-collapse:collapse;font-size:13.5px}.av-t th{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6B7A86;text-align:right;padding:6px 10px;border-bottom:1px solid #DCE4EB}.av-t td{padding:7px 10px;border-bottom:1px solid #EEF1F4;text-align:right;font-variant-numeric:tabular-nums;color:#0B2545}.av-t td:first-child{text-align:left;color:#3E5163}.av-t th:last-child,.av-t td:last-child{font-weight:700;background:#F7F9FB}
-.av-n{margin:8px 0 0;font-size:11.5px;color:#8A99A6}
+.av{background:#fff;border:1px solid #DCE4EB;border-radius:10px;padding:10px 14px;margin:0 0 12px;max-width:620px}
+.av-h{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.av-k0{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6B7A86}.av-h b{font-size:13.5px;color:#0B2545}
+.av-x{all:unset;cursor:pointer;margin-left:auto;color:#9AA7B2;font-size:12px;padding:0 3px}.av-x:hover{color:#0B2545}
+.av-f{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:#33424E}.av-f b{color:#0B2545}
+.av-t{width:100%;border-collapse:collapse;font-size:12.5px}.av-t th{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6B7A86;text-align:right;padding:3px 8px;border-bottom:1px solid #DCE4EB;background:none}.av-t td{padding:4px 8px;border-bottom:1px solid #F0F3F6;text-align:right;font-variant-numeric:tabular-nums;color:#0B2545}.av-t td:first-child{text-align:left;color:#3E5163}.av-t .av-a{color:#7A8794}
+.av-v{font-size:11.5px;font-weight:700;color:#7A8794}.av-v.ok{color:#1C7444}.av-v.ruim{color:#C2362B}
+.av-n{margin:6px 0 0;font-size:10.5px;color:#9AA7B2}
 </style>
 </head>
 <body>
@@ -3528,11 +3529,19 @@ function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();cons
   let txt=`Em ${mes}, a carteira ${PS?"de "+nomeC:"conjunta de "+nomeC} recebeu <b>${nf(T.E)}</b> serviços e executou <b>${nf(T.X)}</b>`+(T.X>=T.E?`, superando as entradas em ${nf(T.X-T.E)}.`:`, ficando ${nf(T.E-T.X)} abaixo das entradas.`);
   if(dC!=null)txt+=` O volume em carteira ${dC<0?"foi reduzido":dC>0?"aumentou":"se manteve"}${dC?` de ${nf(T.ini.t)} para <b>${nf(T.fim.t)}</b> serviços (${dC<0?"−":"+"}${vp}%)`:` em ${nf(T.fim.t)} serviços`}`;
   if(pI!=null&&pF!=null)txt+=`${dC!=null?", e o":" O"} índice de atendimento no prazo ${pF>pI?"subiu":pF<pI?"caiu":"se manteve"}${pF!==pI?` de ${pI}% para <b>${pF}%</b>`:` em <b>${pF}%</b>`}.`;else if(dC!=null)txt+=".";
-  const col=PS?[PS]:[...POLOS.slice().sort((a,b)=>a==="Interlagos"?-1:b==="Interlagos"?1:0),"Total"];const lin=[["Entradas",o=>nf(o.E)],["Execuções",o=>nf(o.X)],["Carteira no fim do mês",o=>o.fim?nf(o.fim.t):"–"],["Atendimento no prazo",o=>{const v=pct(o.fim);return v==null?"–":v+"%";}]];
-  box.innerHTML=`<div class="av"><div class="av-h"><div><span class="av-k0">Avaliação mensal · ${PS?esc(PS):"carteira conjunta"}</span><h3>${Mes} de ${ant.getFullYear()}</h3></div><button type="button" class="av-x" id="avX" title="Fechar até o próximo mês" aria-label="Fechar">✕</button></div>
+  // comparativo com o mês anterior a esse
+  const ant2=new Date(ant.getFullYear(),ant.getMonth()-1,1);const ym2=`${ant2.getFullYear()}-${String(ant2.getMonth()+1).padStart(2,"0")}`;const R2=avCalc(ym2);const T2=R2?(PS?R2.out[PS]:R2.out.Total):null;const mes2=MESES[ant2.getMonth()];
+  const var_=(a,b,inv)=>{if(a==null||b==null||!a)return "";const v=Math.round((b-a)/a*100);if(!v)return '<span class="av-v">=</span>';const bom=inv?v<0:v>0;return `<span class="av-v ${bom?"ok":"ruim"}">${v>0?"▲":"▼"} ${Math.abs(v)}%</span>`;};
+  const varP=(a,b)=>{if(a==null||b==null)return "";const v=b-a;if(!v)return '<span class="av-v">=</span>';return `<span class="av-v ${v>0?"ok":"ruim"}">${v>0?"▲":"▼"} ${Math.abs(v)} p.p.</span>`;};
+  if(T2){const vx=T2.X?Math.round((T.X-T2.X)/T2.X*100):null;const vc=T2.fim&&T.fim&&T2.fim.t?Math.round((T.fim.t-T2.fim.t)/T2.fim.t*100):null;
+    const ps=[];if(vx!=null)ps.push(`as execuções ${vx>0?"aumentaram "+vx+"%":vx<0?"diminuíram "+(-vx)+"%":"se mantiveram"}`);if(vc!=null)ps.push(`a carteira no fim do mês ficou ${vc<0?(-vc)+"% menor":vc>0?vc+"% maior":"igual"}`);
+    if(ps.length)txt+=` Em relação a ${mes2}, ${ps.join(" e ")}.`;}
+  const L=[["Entradas",o=>o.E,(a,b)=>var_(a,b,true)],["Execuções",o=>o.X,(a,b)=>var_(a,b,false)],["Carteira no fim do mês",o=>o.fim?o.fim.t:null,(a,b)=>var_(a,b,true)],["Atendimento no prazo",o=>pct(o.fim),varP]];
+  const fmt=(v,i)=>v==null?"–":i===3?v+"%":nf(v);
+  box.innerHTML=`<div class="av"><div class="av-h"><span class="av-k0">Avaliação mensal · ${PS?esc(PS):"carteira conjunta"}</span><b>${Mes}/${ant.getFullYear()}</b><button type="button" class="av-x" id="avX" title="Fechar até o próximo mês" aria-label="Fechar">✕</button></div>
    <p class="av-f">${txt}</p>
-   <table class="av-t"><thead><tr><th></th>${col.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${lin.map(([l,f])=>`<tr><td>${l}</td>${col.map(c=>`<td>${f(R.out[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>
-   <p class="av-n">Base: ${nf(R.ds.length)} dias com arquivos do sistema em ${mes}.</p></div>`;
+   <table class="av-t"><thead><tr><th></th>${T2?`<th>${mes2.slice(0,3)}</th>`:""}<th>${mes.slice(0,3)}</th>${T2?"<th>Variação</th>":""}</tr></thead><tbody>${L.map(([l,f,vf],i)=>`<tr><td>${l}</td>${T2?`<td class="av-a">${fmt(f(T2),i)}</td>`:""}<td><b>${fmt(f(T),i)}</b></td>${T2?`<td>${vf(f(T2),f(T))}</td>`:""}</tr>`).join("")}</tbody></table>
+   <p class="av-n">Base: ${nf(R.ds.length)} dias com arquivos em ${mes}${R2?` e ${nf(R2.ds.length)} em ${mes2}`:""}. Use o filtro de polo para ver Interlagos ou Grajaú.</p></div>`;
   $("avX").onclick=()=>{try{lss(chave,"1");}catch(e){}renderAv();};}
 
 /* ================= Entradas e execuções por data (linhas do Painel) ================= */
