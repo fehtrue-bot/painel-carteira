@@ -3523,13 +3523,13 @@ function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();cons
   const ant=new Date(hj.getFullYear(),hj.getMonth()-1,1);const ym=`${ant.getFullYear()}-${String(ant.getMonth()+1).padStart(2,"0")}`;const chave="carteira-av-"+ym;
   let fechou=false;try{fechou=lsg(chave)==="1";}catch(e){}
   const R=dia<=7&&!fechou?avCalc(ym):null;if(!R){box.innerHTML="";return;}
-  const T=R.out.Total;const pct=c=>c&&c.t?Math.round(c.np/c.t*100):null;const mes=MESES[ant.getMonth()];const Mes=mes.charAt(0).toUpperCase()+mes.slice(1);
+  const PS=POLOS.includes(poloSel)?poloSel:null;const T=PS?R.out[PS]:R.out.Total;const nomeC=PS?PS:"Interlagos e Grajaú";const pct=c=>c&&c.t?Math.round(c.np/c.t*100):null;const mes=MESES[ant.getMonth()];const Mes=mes.charAt(0).toUpperCase()+mes.slice(1);
   const pI=pct(T.ini),pF=pct(T.fim);const dC=T.ini&&T.fim?T.fim.t-T.ini.t:null;const vp=dC!=null&&T.ini.t?Math.round(Math.abs(dC)/T.ini.t*100):null;
-  let txt=`Em ${mes}, a carteira de Interlagos e Grajaú recebeu <b>${nf(T.E)}</b> serviços e executou <b>${nf(T.X)}</b>`+(T.X>=T.E?`, superando as entradas em ${nf(T.X-T.E)}.`:`, ficando ${nf(T.E-T.X)} abaixo das entradas.`);
+  let txt=`Em ${mes}, a carteira ${PS?"de "+nomeC:"conjunta de "+nomeC} recebeu <b>${nf(T.E)}</b> serviços e executou <b>${nf(T.X)}</b>`+(T.X>=T.E?`, superando as entradas em ${nf(T.X-T.E)}.`:`, ficando ${nf(T.E-T.X)} abaixo das entradas.`);
   if(dC!=null)txt+=` O volume em carteira ${dC<0?"foi reduzido":dC>0?"aumentou":"se manteve"}${dC?` de ${nf(T.ini.t)} para <b>${nf(T.fim.t)}</b> serviços (${dC<0?"−":"+"}${vp}%)`:` em ${nf(T.fim.t)} serviços`}`;
   if(pI!=null&&pF!=null)txt+=`${dC!=null?", e o":" O"} índice de atendimento no prazo ${pF>pI?"subiu":pF<pI?"caiu":"se manteve"}${pF!==pI?` de ${pI}% para <b>${pF}%</b>`:` em <b>${pF}%</b>`}.`;else if(dC!=null)txt+=".";
-  const col=[...POLOS.slice().sort((a,b)=>a==="Interlagos"?-1:b==="Interlagos"?1:0),"Total"];const lin=[["Entradas",o=>nf(o.E)],["Execuções",o=>nf(o.X)],["Carteira no fim do mês",o=>o.fim?nf(o.fim.t):"–"],["Atendimento no prazo",o=>{const v=pct(o.fim);return v==null?"–":v+"%";}]];
-  box.innerHTML=`<div class="av"><div class="av-h"><div><span class="av-k0">Avaliação mensal</span><h3>${Mes} de ${ant.getFullYear()}</h3></div><button type="button" class="av-x" id="avX" title="Fechar até o próximo mês" aria-label="Fechar">✕</button></div>
+  const col=PS?[PS]:[...POLOS.slice().sort((a,b)=>a==="Interlagos"?-1:b==="Interlagos"?1:0),"Total"];const lin=[["Entradas",o=>nf(o.E)],["Execuções",o=>nf(o.X)],["Carteira no fim do mês",o=>o.fim?nf(o.fim.t):"–"],["Atendimento no prazo",o=>{const v=pct(o.fim);return v==null?"–":v+"%";}]];
+  box.innerHTML=`<div class="av"><div class="av-h"><div><span class="av-k0">Avaliação mensal · ${PS?esc(PS):"carteira conjunta"}</span><h3>${Mes} de ${ant.getFullYear()}</h3></div><button type="button" class="av-x" id="avX" title="Fechar até o próximo mês" aria-label="Fechar">✕</button></div>
    <p class="av-f">${txt}</p>
    <table class="av-t"><thead><tr><th></th>${col.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${lin.map(([l,f])=>`<tr><td>${l}</td>${col.map(c=>`<td>${f(R.out[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>
    <p class="av-n">Base: ${nf(R.ds.length)} dias com arquivos do sistema em ${mes}.</p></div>`;
