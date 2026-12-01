@@ -2273,8 +2273,16 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 .av-n{margin:10px 0 0;font-size:10.5px;color:#9AA7B2}
 .en-lines.en-top{margin:4px 0 12px;align-self:stretch;align-items:flex-start;text-align:left;width:100%}.en-top .en-wrap{align-self:stretch;width:100%}
 .av-pill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #DCE4EB;font-size:12.5px;font-weight:700;color:#0B2545;box-shadow:0 1px 2px rgba(11,37,64,.06)}.av-pill:hover{background:#F2F8FB;border-color:#12A5D6}.av-pill svg{color:#12A5D6}
-.av-side{position:fixed;left:16px;top:150px;max-height:calc(100vh - 170px);overflow:auto;z-index:5}.av-side:empty{display:none}
-.av-side .av{margin:0;padding:18px 22px;box-shadow:0 2px 10px rgba(11,37,64,.08)}.av-side .av-g{grid-template-columns:1fr;gap:18px}.av-side .av-h b{font-size:18px}.av-side .av-i{font-size:14.5px;padding:7px 0}.av-side .av-t{font-size:14.5px}.av-side .av-t td{padding:8px 8px}.av-side .av-st{font-size:12px}
+.av-side{position:fixed;z-index:40}.av-side:empty{display:none}
+.av-side.av-lado{left:16px;top:150px;max-height:calc(100vh - 170px);overflow:auto;border-radius:12px}
+.av-side.av-canto{left:16px;bottom:16px;width:min(420px,calc(100vw - 32px));max-height:60vh;overflow:auto;border-radius:12px}
+.av-side.av-fech{left:16px;bottom:16px}
+.av-side .av{margin:0;padding:0;border:1px solid #D3DCE4;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(11,37,64,.18);max-width:none;background:#fff}
+.av-side .av-h{background:#0B2545;color:#fff;margin:0;padding:10px 14px;border:0;align-items:center;flex-wrap:nowrap;white-space:nowrap}.av-side .av-sc{overflow:hidden;text-overflow:ellipsis}.av-side .av-h svg{color:#5CC8F0}.av-side .av-k0{color:#9FB6CC}.av-side .av-h b{color:#fff;font-size:15px}.av-side .av-sc{color:#C9D7E3;font-size:12px}.av-side .av-x{color:#9FB6CC}.av-side .av-x:hover{color:#fff}
+.av-side .av-g{grid-template-columns:1fr;gap:14px;padding:12px 16px 0}.av-side .av-n{padding:0 16px 12px}
+.av-side.av-lado .av-i{font-size:14px;padding:6px 0}.av-side.av-lado .av-t{font-size:14px}.av-side.av-lado .av-t td{padding:7px 8px}
+.av-side.av-canto .av-i{font-size:12.5px;padding:3px 0}.av-side.av-canto .av-t{font-size:12.5px}
+.av-side .av-pill{margin:0;box-shadow:0 6px 18px rgba(11,37,64,.18);background:#0B2545;color:#fff;border-color:#0B2545;padding:8px 14px}.av-side .av-pill svg{color:#5CC8F0}.av-side .av-pill:hover{background:#143a66}
 .printmode .av-side{display:none}
 </style>
 </head>
@@ -3538,10 +3546,13 @@ function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();cons
   // sempre abre ao carregar a página; o ✕ fecha só até atualizar a página
   const fechou=!!window.__avFechado;const side=$("avSide");
   const R=avCalc(ym);if(!R){box.innerHTML="";if(side)side.innerHTML="";return;}
-  const larg=(()=>{const w=document.querySelector(".wrap");if(!w||abaAtual!=="painel")return 0;return w.getBoundingClientRect().left-24;})();
-  const lateral=larg>=380;document.body.classList.toggle("av-lat",lateral&&!fechou);
-  if(fechou){if(side)side.innerHTML="";box.innerHTML=`<button type="button" class="av-pill" id="avAbre" title="Abrir a avaliação de ${MESES[ant.getMonth()]}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Avaliação</button>`;
+  // card flutuante: nunca entra no meio do painel. Tela larga = no espaço vazio da esquerda; tela menor = canto de baixo
+  box.innerHTML="";if(!side)return;if(abaAtual!=="painel"){side.innerHTML="";return;}
+  const larg=(()=>{const w=document.querySelector(".wrap");return w?w.getBoundingClientRect().left-24:0;})();const lateral=larg>=360;
+  side.classList.toggle("av-lado",lateral);side.classList.toggle("av-canto",!lateral);side.style.width=lateral?Math.min(540,larg-16)+"px":"";
+  if(fechou){side.classList.remove("av-lado","av-canto");side.classList.add("av-fech");side.style.width="";side.innerHTML=`<button type="button" class="av-pill" id="avAbre" title="Abrir a avaliação de ${MESES[ant.getMonth()]}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Avaliação</button>`;
     $("avAbre").onclick=()=>{window.__avFechado=false;renderAv();};return;}
+  side.classList.remove("av-fech");
   const PS=POLOS.includes(poloSel)?poloSel:null;const T=PS?R.out[PS]:R.out.Total;const pct=c=>c&&c.t?Math.round(c.np/c.t*100):null;const mes=MESES[ant.getMonth()];const Mes=mes.charAt(0).toUpperCase()+mes.slice(1);
   const ant2=new Date(ant.getFullYear(),ant.getMonth()-1,1);const ym2=`${ant2.getFullYear()}-${String(ant2.getMonth()+1).padStart(2,"0")}`;const R2=avCalc(ym2);const T2=R2?(PS?R2.out[PS]:R2.out.Total):null;const mes2=MESES[ant2.getMonth()];
   const pI=pct(T.ini),pF=pct(T.fim);const dC=T.ini&&T.fim?T.fim.t-T.ini.t:null;const vp=dC!=null&&T.ini.t?Math.round(Math.abs(dC)/T.ini.t*100):null;
@@ -3557,11 +3568,11 @@ function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();cons
   const varP=(a,b)=>{if(a==null||b==null)return "–";const v=b-a;if(!v)return '<span class="av-v">=</span>';return `<span class="av-v ${v>0?"ok":"ruim"}">${v>0?"▲":"▼"} ${Math.abs(v)} p.p.</span>`;};
   const L=[["Entradas",o=>o.E,(a,b)=>var_(a,b,true)],["Execuções",o=>o.X,(a,b)=>var_(a,b,false)],["Carteira no fim do mês",o=>o.fim?o.fim.t:null,(a,b)=>var_(a,b,true)],["No prazo (fim do mês)",o=>pct(o.fim),varP]];
   const fmt=(v,i)=>v==null?"–":i===3?v+"%":nf(v);const M3=x=>x.charAt(0).toUpperCase()+x.slice(1,3);
-  box.innerHTML=`<div class="av"><div class="av-h"><span class="av-k0">Avaliação mensal</span><b>${Mes}/${ant.getFullYear()}</b><span class="av-sc">${PS?esc(PS):"Carteira conjunta · Interlagos e Grajaú"}</span><button type="button" class="av-x" id="avX" title="Fechar até o próximo mês" aria-label="Fechar">✕</button></div>
+  box.innerHTML=`<div class="av"><div class="av-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="av-k0">Avaliação mensal</span><b>${Mes}/${ant.getFullYear()}</b><span class="av-sc">${PS?esc(PS):"Carteira conjunta"}</span><button type="button" class="av-x" id="avX" title="Fechar até o próximo mês" aria-label="Fechar">✕</button></div>
    <div class="av-g"><div class="av-an"><div class="av-st">Análise do mês</div>${it.map(([bom,t,x])=>`<div class="av-i"><i class="${bom?"ok":"ruim"}"></i><span><em>${t}</em>${x}</span></div>`).join("")}</div>
    <div class="av-cp"><div class="av-st">${T2?`Comparativo com ${mes2}`:"Números do mês"}</div><table class="av-t"><thead><tr><th></th>${T2?`<th>${M3(mes2)}</th>`:""}<th>${M3(mes)}</th>${T2?"<th>Variação</th>":""}</tr></thead><tbody>${L.map(([l,f,vf],i)=>`<tr><td>${l}</td>${T2?`<td class="av-a">${fmt(f(T2),i)}</td>`:""}<td><b>${fmt(f(T),i)}</b></td>${T2?`<td>${vf(f(T2),f(T))}</td>`:""}</tr>`).join("")}</tbody></table></div></div>
    <p class="av-n">Base: ${nf(R.ds.length)} dias com arquivos em ${mes}${R2?` e ${nf(R2.ds.length)} em ${mes2}`:""} · verde = resultado favorável, vermelho = ponto de atenção · use o filtro de polo para ver Interlagos ou Grajaú.</p></div>`;
-  if(lateral){side.style.width=Math.min(560,larg-16)+"px";side.innerHTML=box.innerHTML;box.innerHTML="";}else if(side)side.innerHTML="";
+  side.innerHTML=box.innerHTML;box.innerHTML="";
   $("avX").onclick=()=>{window.__avFechado=true;renderAv();};}
 
 /* ================= Entradas e execuções por data (linhas do Painel) ================= */
