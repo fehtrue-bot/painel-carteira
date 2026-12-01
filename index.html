@@ -2260,6 +2260,10 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 .jus-lg{display:flex;justify-content:center;gap:14px;font-size:12px;color:#5E6E7B;margin:8px 0 10px}.jus-lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
 .jus-up{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px}.jus-slot{all:unset;box-sizing:border-box;flex:1;min-width:280px;display:flex;align-items:center;gap:12px;cursor:pointer;background:#fff;border:2px dashed #B9C8D6;border-radius:12px;padding:12px 16px;color:#0B2545}.jus-slot:hover{border-color:#12A5D6;background:#F5FBFE}.jus-slot b{display:block;font-size:14px}.jus-slot small{display:block;font-size:12.5px;color:#6B7A86}.jus-up.ok .jus-slot{border-style:solid;border-color:#2FA36B;background:#F1FAF4}.jus-up.ok .jus-slot small{color:#1E7B45;font-weight:600}
 .res-lig-tg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;margin-top:16px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #DCE4EB;font-weight:800;font-size:15px;color:#0B2545}.res-lig-tg:hover{background:#F2F8FB}.res-lig-tg small{font-weight:600;color:#7A8794;font-size:12.5px}.res-lig-tg .res-ch{margin-left:auto;color:#5E6E7B}.printmode .res-lig-tg{display:none}
+.en-abre{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#00639A;padding:6px 12px;border-radius:9px;background:#fff;border:1px solid #DCE4EB}.en-abre:hover{background:#F2F8FB}.en-abre[aria-expanded="true"] .en-ch{transform:rotate(-135deg);margin-top:3px}.en-wrap{display:flex;flex-direction:column;gap:6px}.en-wrap[hidden]{display:none}
+.av{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(11,37,64,.08);border-left:5px solid #12A5D6;padding:10px 14px;margin:0 0 12px}.av-h{display:flex;align-items:baseline;gap:8px}.av-t{font-weight:800;font-size:15px;color:#0B2545}.av-h small{color:#8A99A6;font-size:12px}.av-x{all:unset;cursor:pointer;margin-left:auto;color:#8A99A6;font-size:14px;padding:0 4px}.av-x:hover{color:#0B2545}
+.av-k{display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 4px}.av-k small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7A8794}.av-k b{font-size:20px;color:#0B2545;font-variant-numeric:tabular-nums}
+.av .ok{color:#1C7444}.av .ruim{color:#C2362B}.av-f{margin:2px 0 4px;font-size:13px;color:#3E5163}.av-p{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:#6B7A86}.av-p b{color:#0B2545}
 </style>
 </head>
 <body>
@@ -2370,9 +2374,10 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
   </div>
 
   <section id="v-painel" class="view">
-    <div class="en-lines">
+    <div id="avMes"></div>
+    <div class="en-lines"><button type="button" class="en-abre" id="enAbre" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Entradas e execuções por data<span class="en-ch"></span></button><div class="en-wrap" id="enWrap" hidden>
     <div class="en-line l-en" id="enLine"><div class="en-lr"><span class="en-tt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Entradas</span><select id="enData" aria-label="Data"></select><select id="enGrupo" aria-label="Grupo"></select><select id="enServ" aria-label="Serviço"></select><span class="en-res" id="enRes"></span><button type="button" class="en-tog" id="enTog" aria-expanded="false">Ver lista <span class="en-ch"></span></button></div><div class="en-box" id="enBox" hidden></div></div>
-    <div class="en-line l-xe" id="xeLine"><div class="en-lr"><span class="en-tt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Execuções</span><select id="xeData" aria-label="Data"></select><select id="xeGrupo" aria-label="Grupo"></select><select id="xeServ" aria-label="Serviço"></select><span class="en-res" id="xeRes"></span><button type="button" class="en-tog" id="xeTog" aria-expanded="false">Ver lista <span class="en-ch"></span></button></div><div class="en-box" id="xeBox" hidden></div></div>
+    <div class="en-line l-xe" id="xeLine"><div class="en-lr"><span class="en-tt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Execuções</span><select id="xeData" aria-label="Data"></select><select id="xeGrupo" aria-label="Grupo"></select><select id="xeServ" aria-label="Serviço"></select><span class="en-res" id="xeRes"></span><button type="button" class="en-tog" id="xeTog" aria-expanded="false">Ver lista <span class="en-ch"></span></button></div><div class="en-box" id="xeBox" hidden></div></div></div>
     </div>
     <div class="pbos" id="pbos"><div class="pbos-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pbosQ" placeholder="Pesquisar por número de OS ou endereço" autocomplete="off"></div><div id="pbosRes"></div></div>
     <div class="kcs" id="kpis"></div>
@@ -3502,7 +3507,28 @@ const CARD_SEL=".kc,.bfo2,.c4,.kpi";let cardAtivo="";
 function chaveCard(el){const d=el.dataset;const lb=el.querySelector(".kc-l,.bf-n,.h4 b,.lbl");return [d.go,d.prazo,d.forn,d.rgo,d.rcf,lb?lb.textContent.trim():""].map(x=>x??"").join("|")+"|"+((el.closest("section")||{}).id||"");}
 function marcarCards(){document.querySelectorAll(CARD_SEL).forEach(el=>el.classList.toggle("ativo",!!cardAtivo&&chaveCard(el)===cardAtivo));}
 document.addEventListener("click",e=>{if(e.target.closest("#modal"))return;const c=e.target.closest(CARD_SEL);if(!c){if(cardAtivo){cardAtivo="";setTimeout(marcarCards,0);}return;}const k=chaveCard(c);cardAtivo=cardAtivo===k?"":k;setTimeout(marcarCards,0);},true);
-function renderTudo(){setTimeout(marcarCards,0);renderFiltros();renderVz();if(abaAtual==="jus"){try{renderJus();}catch(e){console.warn(e);}}if(abaAtual==="painel"){render();try{renderEnt();}catch(e){console.warn(e);}}else if(abaAtual==="serv")renderServ();else if(abaAtual==="lig")renderLig();else if(abaAtual==="mon")renderMonLig();else if(abaAtual==="rel")renderRel();else if(abaAtual==="res")renderRes();else if(abaAtual==="rt")renderRt();else if(abaAtual==="hid")renderHid();else if(abaAtual==="bos")renderBos();else renderOS();}
+function renderTudo(){setTimeout(marcarCards,0);renderFiltros();renderVz();if(abaAtual==="jus"){try{renderJus();}catch(e){console.warn(e);}}if(abaAtual==="painel"){render();try{renderEnt();}catch(e){console.warn(e);}try{renderAv();}catch(e){console.warn(e);}}else if(abaAtual==="serv")renderServ();else if(abaAtual==="lig")renderLig();else if(abaAtual==="mon")renderMonLig();else if(abaAtual==="rel")renderRel();else if(abaAtual==="res")renderRes();else if(abaAtual==="rt")renderRt();else if(abaAtual==="hid")renderHid();else if(abaAtual==="bos")renderBos();else renderOS();}
+
+
+/* ================= avaliação do mês anterior (aparece do dia 1 ao 7) ================= */
+function avCalc(ym){const H=S.hist||{};const ds=datasHist().filter(d=>d.startsWith(ym));if(!ds.length)return null;const out={};
+  for(const p of POLOS.concat(["Total"])){const ps=p==="Total"?POLOS:[p];let E=0,X=0;const cart=d=>{let np=0,fp=0,tem=false;for(const q of ps)for(const g of GRUPOS_H){const a=H[hk(d,q,g)];if(a&&a[2]!=null){np+=a[2]||0;fp+=a[3]||0;tem=true;}}return tem?{np,fp,t:np+fp}:null;};
+    for(const d of ds)for(const q of ps)for(const g of GRUPOS_H){const a=H[hk(d,q,g)];if(a){E+=a[0]||0;X+=a[1]||0;}}
+    const cs=ds.map(cart).filter(Boolean);out[p]={E,X,ini:cs[0]||null,fim:cs[cs.length-1]||null};}
+  return {ds,out};}
+function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();const dia=hj.getDate();
+  const ant=new Date(hj.getFullYear(),hj.getMonth()-1,1);const ym=`${ant.getFullYear()}-${String(ant.getMonth()+1).padStart(2,"0")}`;const chave="carteira-av-"+ym;
+  let fechou=false;try{fechou=lsg(chave)==="1";}catch(e){}
+  const R=dia<=7&&!fechou?avCalc(ym):null;if(!R){box.innerHTML="";return;}
+  const T=R.out.Total;const pct=c=>c&&c.t?Math.round(c.np/c.t*100):null;const sal=T.E-T.X;
+  const dC=T.ini&&T.fim?T.fim.t-T.ini.t:null;const pI=pct(T.ini),pF=pct(T.fim);
+  const frase=dC==null?"":dC<0?`A carteira <b class="ok">caiu ${nf(-dC)}</b> no mês (${nf(T.ini.t)} → ${nf(T.fim.t)}): executou mais do que entrou.`:dC>0?`A carteira <b class="ruim">subiu ${nf(dC)}</b> no mês (${nf(T.ini.t)} → ${nf(T.fim.t)}): entrou mais do que executou.`:`A carteira ficou estável no mês (${nf(T.fim.t)}).`;
+  const fp=pI!=null&&pF!=null?` No prazo: ${pI}% → <b class="${pF>=pI?"ok":"ruim"}">${pF}%</b>.`:"";
+  box.innerHTML=`<div class="av"><div class="av-h"><span class="av-t">Avaliação de ${MESES[ant.getMonth()]}/${ant.getFullYear()}</span><small>${nf(R.ds.length)} dias com dados</small><button type="button" class="av-x" id="avX" title="Fechar até o próximo mês">✕</button></div>
+   <div class="av-k"><div><small>Entradas</small><b style="color:#B9650F">${nf(T.E)}</b></div><div><small>Execuções</small><b style="color:#1C7444">${nf(T.X)}</b></div><div><small>Saldo</small><b class="${sal<=0?"ok":"ruim"}">${sal>0?"+":sal<0?"−":""}${nf(Math.abs(sal))}</b></div><div><small>Carteira no fim</small><b>${T.fim?nf(T.fim.t):"–"}</b></div><div><small>% no prazo</small><b>${pF!=null?pF+"%":"–"}</b></div></div>
+   <p class="av-f">${frase}${fp}</p>
+   <div class="av-p">${POLOS.map(p=>{const o=R.out[p];const pp=pct(o.fim);return `<span><b>${esc(p)}</b> ${nf(o.E)} entradas · ${nf(o.X)} execuções${o.fim?` · carteira ${nf(o.fim.t)}`:""}${pp!=null?` · ${pp}% no prazo`:""}</span>`;}).join("")}</div></div>`;
+  $("avX").onclick=()=>{try{lss(chave,"1");}catch(e){}renderAv();};}
 
 /* ================= Entradas e execuções por data (linhas do Painel) ================= */
 // guarda cada dia: entradas = acatados; execuções = executados que contam no painel
@@ -3549,6 +3575,7 @@ function renderLinha(k){const C=LD[k],F=LF[k],$k=x=>$(k+x);const box=$k("Box");i
   const foc=document.activeElement&&document.activeElement.id===k+"Q";const pos=foc?document.activeElement.selectionStart:0;
   box.innerHTML=kp+`<div class="en-card"><div class="en-lh"><span>Serviço</span><span>${nf(L.length)} ${L.length===1?"tipo":"tipos"} · clique para ver as OS</span></div>${lista}</div>`;
   if(foc){const i=$(k+"Q");i.focus();try{i.setSelectionRange(pos,pos);}catch(_){}}}
+$("enAbre").onclick=()=>{const w=$("enWrap");w.hidden=!w.hidden;$("enAbre").setAttribute("aria-expanded",String(!w.hidden));if(!w.hidden)renderEnt();};
 for(const k of ["en","xe"]){const F=LF[k];
   $(k+"Tog").onclick=()=>{F.ab=!F.ab;renderLinha(k);};
   $(k+"Data").onchange=e=>{F.d=e.target.value;F.man=true;renderLinha(k);};
