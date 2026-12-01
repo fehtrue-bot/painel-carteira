@@ -3522,7 +3522,10 @@ function renderTudo(){setTimeout(marcarCards,0);renderFiltros();renderVz();if(ab
 function avCalc(ym){const H=S.hist||{};const ds=datasHist().filter(d=>d.startsWith(ym));if(!ds.length)return null;const out={};
   for(const p of POLOS.concat(["Total"])){const ps=p==="Total"?POLOS:[p];let E=0,X=0;const cart=d=>{let np=0,fp=0,tem=false;for(const q of ps)for(const g of GRUPOS_H){const a=H[hk(d,q,g)];if(a&&a[2]!=null){np+=a[2]||0;fp+=a[3]||0;tem=true;}}return tem?{np,fp,t:np+fp}:null;};
     for(const d of ds)for(const q of ps)for(const g of GRUPOS_H){const a=H[hk(d,q,g)];if(a){E+=a[0]||0;X+=a[1]||0;}}
-    const cs=ds.map(cart).filter(Boolean);out[p]={E,X,ini:cs[0]||null,fim:cs[cs.length-1]||null};}
+    const cs=ds.map(cart).filter(Boolean);let fim=cs[cs.length-1]||null;
+    // fim do mês: se a última carteira carregada é desse mês, usa ela (sempre a última atualização do dia)
+    const u=S.ult||{};if(u.dc&&u.dc.startsWith(ym)&&u.dc>=ds[ds.length-1]&&(u.ca||[]).length){const c=u.ca.filter(r=>ps.includes(r.p));const fp=c.filter(r=>r.fora).length;fim={np:c.length-fp,fp,t:c.length};}
+    out[p]={E,X,ini:cs[0]||null,fim};}
   return {ds,out};}
 function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();const dia=hj.getDate();
   const ant=new Date(hj.getFullYear(),hj.getMonth()-1,1);const ym=`${ant.getFullYear()}-${String(ant.getMonth()+1).padStart(2,"0")}`;const chave="carteira-av-"+ym;
