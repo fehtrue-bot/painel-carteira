@@ -2272,6 +2272,7 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 .av-v{font-size:12px;font-weight:700;color:#7A8794}.av-v.ok{color:#1C7444}.av-v.ruim{color:#C2362B}
 .av-n{margin:10px 0 0;font-size:10.5px;color:#9AA7B2}
 .en-lines.en-top{margin:4px 0 12px;align-self:stretch;align-items:flex-start;text-align:left;width:100%}.en-top .en-wrap{align-self:stretch;width:100%}
+.av-pill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #DCE4EB;font-size:12.5px;font-weight:700;color:#0B2545;box-shadow:0 1px 2px rgba(11,37,64,.06)}.av-pill:hover{background:#F2F8FB;border-color:#12A5D6}.av-pill svg{color:#12A5D6}
 </style>
 </head>
 <body>
@@ -3530,7 +3531,10 @@ function avCalc(ym){const H=S.hist||{};const ds=datasHist().filter(d=>d.startsWi
 function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();const dia=hj.getDate();
   const ant=new Date(hj.getFullYear(),hj.getMonth()-1,1);const ym=`${ant.getFullYear()}-${String(ant.getMonth()+1).padStart(2,"0")}`;const chave="carteira-av-"+ym;
   let fechou=false;try{fechou=lsg(chave)==="1";}catch(e){}
-  const R=dia<=7&&!fechou?avCalc(ym):null;if(!R){box.innerHTML="";return;}
+  const R=avCalc(ym);if(!R){box.innerHTML="";return;}
+  // fechado (ou depois do dia 7): fica só um balão para abrir de novo
+  if(fechou||dia>7){box.innerHTML=`<button type="button" class="av-pill" id="avAbre" title="Abrir a avaliação de ${MESES[ant.getMonth()]}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Avaliação</button>`;
+    $("avAbre").onclick=()=>{try{lss(chave,"0");}catch(e){}window.__avForce=true;renderAv();};if(!window.__avForce)return;}
   const PS=POLOS.includes(poloSel)?poloSel:null;const T=PS?R.out[PS]:R.out.Total;const pct=c=>c&&c.t?Math.round(c.np/c.t*100):null;const mes=MESES[ant.getMonth()];const Mes=mes.charAt(0).toUpperCase()+mes.slice(1);
   const ant2=new Date(ant.getFullYear(),ant.getMonth()-1,1);const ym2=`${ant2.getFullYear()}-${String(ant2.getMonth()+1).padStart(2,"0")}`;const R2=avCalc(ym2);const T2=R2?(PS?R2.out[PS]:R2.out.Total):null;const mes2=MESES[ant2.getMonth()];
   const pI=pct(T.ini),pF=pct(T.fim);const dC=T.ini&&T.fim?T.fim.t-T.ini.t:null;const vp=dC!=null&&T.ini.t?Math.round(Math.abs(dC)/T.ini.t*100):null;
@@ -3550,7 +3554,7 @@ function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();cons
    <div class="av-g"><div class="av-an"><div class="av-st">Análise do mês</div>${it.map(([bom,t,x])=>`<div class="av-i"><i class="${bom?"ok":"ruim"}"></i><span><em>${t}</em>${x}</span></div>`).join("")}</div>
    <div class="av-cp"><div class="av-st">${T2?`Comparativo com ${mes2}`:"Números do mês"}</div><table class="av-t"><thead><tr><th></th>${T2?`<th>${M3(mes2)}</th>`:""}<th>${M3(mes)}</th>${T2?"<th>Variação</th>":""}</tr></thead><tbody>${L.map(([l,f,vf],i)=>`<tr><td>${l}</td>${T2?`<td class="av-a">${fmt(f(T2),i)}</td>`:""}<td><b>${fmt(f(T),i)}</b></td>${T2?`<td>${vf(f(T2),f(T))}</td>`:""}</tr>`).join("")}</tbody></table></div></div>
    <p class="av-n">Base: ${nf(R.ds.length)} dias com arquivos em ${mes}${R2?` e ${nf(R2.ds.length)} em ${mes2}`:""} · verde = resultado favorável, vermelho = ponto de atenção · use o filtro de polo para ver Interlagos ou Grajaú.</p></div>`;
-  $("avX").onclick=()=>{try{lss(chave,"1");}catch(e){}renderAv();};}
+  $("avX").onclick=()=>{try{lss(chave,"1");}catch(e){}window.__avForce=false;renderAv();};}
 
 /* ================= Entradas e execuções por data (linhas do Painel) ================= */
 // guarda cada dia: entradas = acatados; execuções = executados que contam no painel
