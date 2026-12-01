@@ -2271,6 +2271,7 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 .av-t{width:100%;border-collapse:collapse;font-size:13px}.av-t th{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6B7A86;text-align:right;padding:4px 8px;border-bottom:1px solid #DCE4EB;background:none}.av-t td{padding:5px 8px;border-bottom:1px solid #F0F3F6;text-align:right;font-variant-numeric:tabular-nums;color:#0B2545}.av-t td:first-child{text-align:left;color:#3E5163}.av-t .av-a{color:#7A8794}
 .av-v{font-size:12px;font-weight:700;color:#7A8794}.av-v.ok{color:#1C7444}.av-v.ruim{color:#C2362B}
 .av-n{margin:10px 0 0;font-size:10.5px;color:#9AA7B2}
+.en-lines.en-top{margin:4px 0 12px;align-self:stretch;align-items:flex-start;text-align:left;width:100%}.en-top .en-wrap{align-self:stretch;width:100%}
 </style>
 </head>
 <body>
@@ -2335,6 +2336,10 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
       <div class="hdata" id="hData"></div>
     </div>
   </header>
+  <div class="en-lines en-top"><button type="button" class="en-abre" id="enAbre" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Entradas e execuções por data<span class="en-ch"></span></button><div class="en-wrap" id="enWrap" hidden>
+    <div class="en-line l-en" id="enLine"><div class="en-lr"><span class="en-tt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Entradas</span><select id="enData" aria-label="Data"></select><select id="enGrupo" aria-label="Grupo"></select><select id="enServ" aria-label="Serviço"></select><span class="en-res" id="enRes"></span><button type="button" class="en-tog" id="enTog" aria-expanded="false">Ver lista <span class="en-ch"></span></button></div><div class="en-box" id="enBox" hidden></div></div>
+    <div class="en-line l-xe" id="xeLine"><div class="en-lr"><span class="en-tt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Execuções</span><select id="xeData" aria-label="Data"></select><select id="xeGrupo" aria-label="Grupo"></select><select id="xeServ" aria-label="Serviço"></select><span class="en-res" id="xeRes"></span><button type="button" class="en-tog" id="xeTog" aria-expanded="false">Ver lista <span class="en-ch"></span></button></div><div class="en-box" id="xeBox" hidden></div></div></div>
+    </div>
   <div class="hres" id="hRes"></div>
   <div class="status" id="msg" role="status" aria-live="polite"></div>
 
@@ -2382,10 +2387,6 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
 
   <section id="v-painel" class="view">
     <div id="avMes"></div>
-    <div class="en-lines"><button type="button" class="en-abre" id="enAbre" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Entradas e execuções por data<span class="en-ch"></span></button><div class="en-wrap" id="enWrap" hidden>
-    <div class="en-line l-en" id="enLine"><div class="en-lr"><span class="en-tt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Entradas</span><select id="enData" aria-label="Data"></select><select id="enGrupo" aria-label="Grupo"></select><select id="enServ" aria-label="Serviço"></select><span class="en-res" id="enRes"></span><button type="button" class="en-tog" id="enTog" aria-expanded="false">Ver lista <span class="en-ch"></span></button></div><div class="en-box" id="enBox" hidden></div></div>
-    <div class="en-line l-xe" id="xeLine"><div class="en-lr"><span class="en-tt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Execuções</span><select id="xeData" aria-label="Data"></select><select id="xeGrupo" aria-label="Grupo"></select><select id="xeServ" aria-label="Serviço"></select><span class="en-res" id="xeRes"></span><button type="button" class="en-tog" id="xeTog" aria-expanded="false">Ver lista <span class="en-ch"></span></button></div><div class="en-box" id="xeBox" hidden></div></div></div>
-    </div>
     <div class="pbos" id="pbos"><div class="pbos-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pbosQ" placeholder="Pesquisar por número de OS ou endereço" autocomplete="off"></div><div id="pbosRes"></div></div>
     <div class="kcs" id="kpis"></div>
     <div class="pzaviso" id="pzAviso" hidden></div>
