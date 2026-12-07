@@ -3542,6 +3542,8 @@ function avCalc(ym){const H=S.hist||{};const ds=datasHist().filter(d=>d.startsWi
     out[p]={E,X,ini:cs[0]||null,fim};}
   return {ds,out};}
 {let rzAv=null;window.addEventListener("resize",()=>{clearTimeout(rzAv);rzAv=setTimeout(()=>{try{renderAv();}catch(e){}},200);});}
+// avaliação: abre sozinha só no dia 1º de cada mês; nos outros dias fica só o botão "Avaliação"
+if(window.__avFechado===undefined)window.__avFechado=new Date().getDate()!==1;
 function renderAv(){const box=$("avMes");if(!box)return;const hj=new Date();const dia=hj.getDate();
   const ant=new Date(hj.getFullYear(),hj.getMonth()-1,1);const ym=`${ant.getFullYear()}-${String(ant.getMonth()+1).padStart(2,"0")}`;const chave="carteira-av-"+ym;
   // sempre abre ao carregar a página; o ✕ fecha só até atualizar a página
