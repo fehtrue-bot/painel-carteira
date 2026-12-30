@@ -2533,7 +2533,7 @@ body.com-bos .pbos{display:block;margin-bottom:4px}
   <section id="v-hid" class="view" hidden><div id="hidBox"></div></section>
   <section id="v-jus" class="view" hidden>
     <div class="jus-top"><div><h2>Justificativa · no prazo × fora do prazo</h2><p id="jusSub"></p></div>
-      <div class="jus-act"><button type="button" class="jus-xl" id="jusXl">⬇ Baixar Excel</button><button type="button" class="jus-xl" id="foraXl" title="Todas as OS fora do prazo da carteira, separadas em Consórcio Global e demais fornecedores">⬇ Fora do prazo · Global × outros</button></div></div>
+      <div class="jus-act"><button type="button" class="jus-xl" id="jusXl">⬇ Baixar Excel</button><button type="button" class="jus-xl" id="foraXl" title="Todas as OS fora do prazo da carteira, separadas em Consórcio Global, Sabesp e outros consórcios">⬇ Fora do prazo · Global × Sabesp × outros</button></div></div>
     <div class="jus-g" id="jusTab"></div>
   </section>
   <section id="v-bos" class="view" hidden><div class="bo-top"><h2>Pesquisar OS</h2><p>Digite um ou mais números de OS (separados por espaço, vírgula ou um por linha). Mostra se está na carteira agora, em quais carteiras já esteve e se já foi baixada.</p>
@@ -3922,14 +3922,14 @@ $("jusXl").onclick=()=>{const u=S.ult||{};const Lv=novoLivro();
 $("foraXl").onclick=()=>{const u=S.ult||{};const base=(JUSCA?JUSCA.recs:u.ca||[]).filter(r=>r.fora);const Lv=novoLivro();
   const sT=Lv.st({f:{b:1,sz:13,c:"0B2540"}}),sS=Lv.st({f:{sz:10,c:"5E6E7B"}}),sH=Lv.st({f:{b:1,sz:11,c:"FFFFFF"},fill:"000050",h:"center",v:"center",bd:"000000"}),sB=Lv.st({bd:"000000",v:"center"}),sN=Lv.st({bd:"000000",h:"center",v:"center"}),sTot=Lv.st({f:{b:1},bd:"000000",h:"center"}),sTotL=Lv.st({f:{b:1},bd:"000000"}),sJ=Lv.st({bd:"000000",v:"center",wrap:1});
   const dc=JUSCA?JUSCA.nome+" (carregada às "+JUSCA.hora+")":(u.dc?dmy(u.dc):"–");const tit=`Carteira ${dc} · gerado em ${new Date().toLocaleString("pt-BR")}`;
-  const GL=base.filter(r=>ehCG(r.forn)),OU=base.filter(r=>!ehCG(r.forn));const agora=Date.now();
+  // 3 grupos: Consórcio Global · Sabesp · outros consórcios
+  const grp=r=>ehCG(r.forn)?0:/SABESP/.test(U(nomeForn(r.forn)))?1:2;const GN=["Global","Sabesp","Outros consórcios"];const agora=Date.now();
   const partes=x=>{if(x.rua!=null)return [x.rua||"",x.num||""];const e=String(x.end||"");const k=e.lastIndexOf(", ");return k>0?[e.slice(0,k),e.slice(k+2)]:[e,""];};
   const POL=["Interlagos","Grajaú"];const serv=[...new Set(base.map(r=>r.g||"Outros serviços"))].sort((a,b)=>(GRUPOS.indexOf(a)<0?99:GRUPOS.indexOf(a))-(GRUPOS.indexOf(b)<0?99:GRUPOS.indexOf(b))||a.localeCompare(b,"pt-BR"));
-  // resumo: serviço × (Global / outros) por polo
-  const R=folha("Resumo",{widths:[30,13,13,13,13,13,13,12],tab:"000050"});R.cells.set("0,0",{v:"Fora do prazo · Consórcio Global × demais fornecedores",s:sT});R.cells.set("1,0",{v:tit,s:sS});
-  R.cells.set("3,1",{v:"Interlagos",s:sH});R.cells.set("3,2",{v:"",s:sH});R.cells.set("3,3",{v:"Grajaú",s:sH});R.cells.set("3,4",{v:"",s:sH});R.cells.set("3,5",{v:"Total",s:sH});R.cells.set("3,6",{v:"",s:sH});R.cells.set("3,7",{v:"",s:sH});R.merges.push("B4:C4","D4:E4","F4:H4");
-  ["Serviço","Global","Outros","Global","Outros","Global","Outros","Total"].forEach((h,k)=>R.cells.set("4,"+k,{v:h,s:sH}));let r=5;const T=new Array(7).fill(0);
-  for(const g of serv){const L=base.filter(x=>(x.g||"Outros serviços")===g);const v=[];for(const p of POL){v.push(L.filter(x=>x.p===p&&ehCG(x.forn)).length,L.filter(x=>x.p===p&&!ehCG(x.forn)).length);}v.push(L.filter(x=>ehCG(x.forn)).length,L.filter(x=>!ehCG(x.forn)).length,L.length);
+  const R=folha("Resumo",{widths:[30,11,11,13,11,11,13,11,11,13,10],tab:"000050"});R.cells.set("0,0",{v:"Fora do prazo · Consórcio Global × Sabesp × outros consórcios",s:sT});R.cells.set("1,0",{v:tit,s:sS});
+  ["Interlagos","Grajaú","Total"].forEach((t,i)=>{for(let k=0;k<3;k++)R.cells.set("3,"+(1+i*3+k),{v:k?"":t,s:sH});R.merges.push(`${colName(1+i*3)}4:${colName(3+i*3)}4`);});R.cells.set("3,10",{v:"",s:sH});R.cells.set("3,0",{v:"",s:sH});
+  ["Serviço",...GN,...GN,...GN,"Total"].forEach((h,k)=>R.cells.set("4,"+k,{v:h,s:sH}));let r=5;const T=new Array(10).fill(0);
+  for(const g of serv){const L=base.filter(x=>(x.g||"Outros serviços")===g);const v=[];for(const p of [...POL,null])for(let k=0;k<3;k++)v.push(L.filter(x=>(!p||x.p===p)&&grp(x)===k).length);v.push(L.length);
     R.cells.set(r+",0",{v:g,s:sB});v.forEach((n,k)=>{R.cells.set(r+","+(k+1),{v:n,s:sN});T[k]+=n;});r++;}
   R.cells.set(r+",0",{v:"Total geral",s:sTotL});T.forEach((n,k)=>R.cells.set(r+","+(k+1),{v:n,s:sTot}));
   const lista=(nome,L,tab)=>{const A=folha(nome,{widths:[12,14,24,40,34,9,16,20,19,10,30,40],tab});const H=["Polo","Número OS","Serviço","TSS","Endereço","Número","Complemento","Bairro","Prazo de Execução - Fim","Dias de atraso","Fornecedor","Justificativa"];
@@ -3938,7 +3938,7 @@ $("foraXl").onclick=()=>{const u=S.ult||{};const base=(JUSCA?JUSCA.recs:u.ca||[]
     for(const x of xs){const [ru,nu]=partes(x);const vn=vencimento(x);const at=vn!=null?Math.max(0,Math.floor((agora-vn)/86400000)):"";
       [x.p||"",String(x.os||""),x.g||"",x.tss||"",ru,nu,x.cpl||"",x.bai||"",x.pf||"",at,nomeForn(x.forn),""].forEach((v,c)=>A.cells.set(i+","+c,{v,s:c===9?sN:c===11?sJ:sB}));i++;}
     if(!xs.length)A.cells.set("1,0",{v:"Nenhuma OS fora do prazo.",s:sS});return A;};
-  baixarBlob(gerarXlsx(Lv,[R,lista("Consórcio Global",GL,"C0392B"),lista("Outros fornecedores",OU,"E07B24")]),`FORA DO PRAZO ${(u.dc?dmy(u.dc):dmy(hojeLocal())).replace(/\//g,"-")}.xlsx`);};
+  baixarBlob(gerarXlsx(Lv,[R,lista("Consórcio Global",base.filter(x=>grp(x)===0),"C0392B"),lista("Sabesp",base.filter(x=>grp(x)===1),"2A7FD4"),lista("Outros consórcios",base.filter(x=>grp(x)===2),"E07B24")]),`FORA DO PRAZO ${(u.dc?dmy(u.dc):dmy(hojeLocal())).replace(/\//g,"-")}.xlsx`);};
 
 // histórico acumulado do hidrômetro: um retrato por carteira e por dia de entradas/baixas
 function hidSnap(st){try{if(!st||!st.ult)return;const u=st.ult;const H=st.hidH=st.hidH||{cart:{},dia:{}};const eh=r=>U(clean(r.fam))==="HIDROMETRO";
