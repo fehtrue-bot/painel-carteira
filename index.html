@@ -3927,22 +3927,29 @@ $("foraXl").onclick=()=>{const u=S.ult||{};const base=(JUSCA?JUSCA.recs:u.ca||[]
   const FORN=Object.keys(cnt).sort((a,b)=>ehCG(b)-ehCG(a)||(a==="Sem fornecedor")-(b==="Sem fornecedor")||cnt[b]-cnt[a]);const agora=Date.now();
   const partes=x=>{if(x.rua!=null)return [x.rua||"",x.num||""];const e=String(x.end||"");const k=e.lastIndexOf(", ");return k>0?[e.slice(0,k),e.slice(k+2)]:[e,""];};
   const POL=["Interlagos","Grajaú"];const serv=[...new Set(base.map(r=>r.g||"Outros serviços"))].sort((a,b)=>(GRUPOS.indexOf(a)<0?99:GRUPOS.indexOf(a))-(GRUPOS.indexOf(b)<0?99:GRUPOS.indexOf(b))||a.localeCompare(b,"pt-BR"));
-  const R=folha("Resumo",{widths:[34,...FORN.map(()=>16),12],tab:"000050"});R.cells.set("0,0",{v:"Fora do prazo por fornecedor",s:sT});R.cells.set("1,0",{v:tit,s:sS});let r=3;
+  const NC=FORN.length+2;const sTB=Lv.st({f:{b:1,sz:14,c:"FFFFFF"},fill:"000050",h:"center",v:"center"}),sSec=Lv.st({f:{b:1,sz:12,c:"0B2540"},h:"center"}),sSub=Lv.st({f:{i:1,c:"3A4A57"},bd:"000000",v:"center"}),sSubN=Lv.st({f:{i:1,c:"3A4A57"},bd:"000000",h:"center",v:"center"});
+  const R=folha("Resumo",{widths:[38,...FORN.map(()=>22),12],tab:"000050"});const lastC=colName(NC-1);
+  R.cells.set("0,0",{v:"Fora do prazo por fornecedor",s:sTB});for(let k=1;k<NC;k++)R.cells.set("0,"+k,{v:"",s:sTB});R.merges.push(`A1:${lastC}1`);R.heights[0]=26;
+  R.cells.set("1,0",{v:tit,s:sS});let r=3;
   // quadro 1: fornecedor × polo
   ["Fornecedor","Interlagos","Grajaú","Total"].forEach((h,k)=>R.cells.set(r+","+k,{v:h,s:sH}));r++;{const T=[0,0,0];
     for(const f of FORN){const L=base.filter(x=>FN(x)===f);const v=[L.filter(x=>x.p==="Interlagos").length,L.filter(x=>x.p==="Grajaú").length,L.length];R.cells.set(r+",0",{v:f,s:sB});v.forEach((n,k)=>{R.cells.set(r+","+(k+1),{v:n,s:sN});T[k]+=n;});r++;}
     R.cells.set(r+",0",{v:"Total geral",s:sTotL});T.forEach((n,k)=>R.cells.set(r+","+(k+1),{v:n,s:sTot}));r+=3;}
-  // quadros 2-4: serviço × fornecedor (total, Interlagos, Grajaú)
-  for(const p of [null,...POL]){R.cells.set(r+",0",{v:p?p+" · serviço × fornecedor":"Total · serviço × fornecedor",s:sT});r++;
+  // quadros 2-4: serviço × fornecedor (total, Interlagos, Grajaú); "Outros serviços" abre por família
+  const capF=t=>{t=String(t||"").toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1);};const famNm={};for(const x of base){const k=famDe(x);if(!famNm[k])famNm[k]=clean(x.fam)||"Sem família";}
+  for(const p of [null,...POL]){R.cells.set(r+",0",{v:p?p:"Total · serviço × fornecedor",s:sSec});for(let k=1;k<NC;k++)R.cells.set(r+","+k,{v:"",s:sSec});R.merges.push(`A${r+1}:${lastC}${r+1}`);r++;
     ["Serviço",...FORN,"Total"].forEach((h,k)=>R.cells.set(r+","+k,{v:h,s:sH}));r++;const T=new Array(FORN.length+1).fill(0);
     for(const g of serv){const L=base.filter(x=>(x.g||"Outros serviços")===g&&(!p||x.p===p));const v=FORN.map(f=>L.filter(x=>FN(x)===f).length).concat([L.length]);
-      R.cells.set(r+",0",{v:g,s:sB});v.forEach((n,k)=>{R.cells.set(r+","+(k+1),{v:n,s:sN});T[k]+=n;});r++;}
+      R.cells.set(r+",0",{v:g,s:sB});v.forEach((n,k)=>{R.cells.set(r+","+(k+1),{v:n,s:sN});T[k]+=n;});r++;
+      if(g==="Outros serviços"&&L.length){const cf={};for(const x of L)cf[famDe(x)]=(cf[famDe(x)]||0)+1;
+        for(const fm of Object.keys(cf).sort((a,b)=>cf[b]-cf[a]||a.localeCompare(b,"pt-BR"))){const Lf=L.filter(x=>famDe(x)===fm);
+          R.cells.set(r+",0",{v:"     ↳ "+capF(famNm[fm]),s:sSub});FORN.map(f=>Lf.filter(x=>FN(x)===f).length).concat([Lf.length]).forEach((n,k)=>R.cells.set(r+","+(k+1),{v:n||"",s:sSubN}));r++;}}}
     R.cells.set(r+",0",{v:"Total geral",s:sTotL});T.forEach((n,k)=>R.cells.set(r+","+(k+1),{v:n,s:sTot}));r+=3;}
   const lista=(nome,L,tab)=>{const A=folha(nome,{widths:[12,14,24,40,34,9,16,20,19,10,30,40],tab});const H=["Polo","Número OS","Serviço","TSS","Endereço","Número","Complemento","Bairro","Prazo de Execução - Fim","Dias de atraso","Fornecedor","Justificativa"];
     H.forEach((h,c)=>A.cells.set("0,"+c,{v:h,s:sH}));
     const xs=L.slice().sort((a,b)=>POL.indexOf(a.p)-POL.indexOf(b.p)||serv.indexOf(a.g||"Outros serviços")-serv.indexOf(b.g||"Outros serviços")||(vencimento(a)??0)-(vencimento(b)??0));let i=1;
     for(const x of xs){const [ru,nu]=partes(x);const vn=vencimento(x);const at=vn!=null?Math.max(0,Math.floor((agora-vn)/86400000)):"";
-      [x.p||"",String(x.os||""),x.g||"",x.tss||"",ru,nu,x.cpl||"",x.bai||"",x.pf||"",at,nomeForn(x.forn),""].forEach((v,c)=>A.cells.set(i+","+c,{v,s:c===9?sN:c===11?sJ:sB}));i++;}
+      [x.p||"",String(x.os||""),(x.g&&x.g!=="Outros serviços")?x.g:"Outros · "+capF(famNm[famDe(x)]),x.tss||"",ru,nu,x.cpl||"",x.bai||"",x.pf||"",at,nomeForn(x.forn),""].forEach((v,c)=>A.cells.set(i+","+c,{v,s:c===9?sN:c===11?sJ:sB}));i++;}
     if(!xs.length)A.cells.set("1,0",{v:"Nenhuma OS fora do prazo.",s:sS});return A;};
   const CORF=["C0392B","2A7FD4","E07B24","0F9D8A","7A4FD6","C2417A","6B7785"];const usados=new Set();const nomeAba=f=>{let n=f.replace(/[\\\/?*\[\]:]/g," ").slice(0,31).trim()||"Fornecedor";let m=n,i=2;while(usados.has(m.toUpperCase()))m=n.slice(0,28)+" "+(i++);usados.add(m.toUpperCase());return m;};
   baixarBlob(gerarXlsx(Lv,[R,...FORN.map((f,i)=>lista(nomeAba(f),base.filter(x=>FN(x)===f),CORF[i%CORF.length]))]),`FORA DO PRAZO ${(u.dc?dmy(u.dc):dmy(hojeLocal())).replace(/\//g,"-")}.xlsx`);};
